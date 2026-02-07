@@ -1,0 +1,2075 @@
+{
+  "totalDocuments": 8,
+  "totalChunks": 188,
+  "chunks": [
+    {
+      "id": "installation-chunk-0",
+      "text": "App RouterGetting StartedInstallationCopy pageInstallationLast updated December 9, 2025 Create a new Next.js app and run it locally.Quick start Create a new Next.js app named my-app cd my-app and start the dev server. Visit http://localhost:3000. pnpmnpmyarnbunTerminalpnpm create next-app@latest my-app --yes cd my-app pnpm dev --yes skips prompts using saved preferences or defaults. The default setup enables TypeScript, Tailwind, ESLint, App Router, and Turbopack, with import alias @/*. System requirements Before you begin, make sure your development environment meets the following requirements: Minimum Node.js version: 20.9 Operating systems: macOS, Windows (including WSL), and Linux",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 0,
+        "characterCount": 693,
+        "timestamp": "2026-02-07T01:10:21.583Z"
+      }
+    },
+    {
+      "id": "installation-chunk-1",
+      "text": ". Supported browsers Next.js supports modern browsers with zero configuration. Chrome 111+ Edge 111+ Firefox 111+ Safari 16.4+ Learn more about browser support, including how to configure polyfills and target specific browsers. Create with the CLI The quickest way to create a new Next.js app is using create-next-app, which sets up everything automatically for you",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 1,
+        "characterCount": 365,
+        "timestamp": "2026-02-07T01:10:21.584Z"
+      }
+    },
+    {
+      "id": "installation-chunk-2",
+      "text": ". To create a project, run: Terminalnpx create-next-app@latest On installation, you'll see the following prompts: TerminalWhat is your project named? my-app Would you like to use the recommended Next.js defaults? Yes, use recommended defaults - TypeScript, ESLint, Tailwind CSS, App Router, Turbopack No, reuse previous settings No, customize settings - Choose your own preferences If you choose to customize settings, you'll see the following prompts: TerminalWould you like to use TypeScript? No / Yes Which linter would you like to use? ESLint / Biome / None Would you like to use React Compiler? No / Yes Would you like to use Tailwind CSS? No / Yes Would you like your code inside a `src/` directory? No / Yes Would you like to use App Router?",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 2,
+        "characterCount": 748,
+        "timestamp": "2026-02-07T01:10:21.584Z"
+      }
+    },
+    {
+      "id": "installation-chunk-3",
+      "text": "Yes Would you like your code inside a `src/` directory? No / Yes Would you like to use App Router? (recommended) No / Yes Would you like to customize the import alias (`@/*` by default)? No / Yes What import alias would you like configured? @/* After the prompts, create-next-app will create a folder with your project name and install the required dependencies",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 3,
+        "characterCount": 361,
+        "timestamp": "2026-02-07T01:10:21.584Z"
+      }
+    },
+    {
+      "id": "installation-chunk-4",
+      "text": ". Manual installation To manually create a new Next.js app, install the required packages: pnpmnpmyarnbunTerminalpnpm i next@latest react@latest react-dom@latest Good to know: The App Router uses React canary releases built-in, which include all the stable React 19 changes, as well as newer features being validated in frameworks. The Pages Router uses the React version you install in package.json. Then, add the following scripts to your package.json file: package.json{ \"scripts\": { \"dev\": \"next dev\", \"build\": \"next build\", \"start\": \"next start\", \"lint\": \"eslint\", \"lint:fix\": \"eslint --fix\" } } These scripts refer to the different stages of developing an application: next dev: Starts the development server using Turbopack (default bundler)",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 4,
+        "characterCount": 748,
+        "timestamp": "2026-02-07T01:10:21.584Z"
+      }
+    },
+    {
+      "id": "installation-chunk-5",
+      "text": ". next build: Builds the application for production. next start: Starts the production server. eslint: Runs ESLint. Turbopack is now the default bundler. To use Webpack run next dev --webpack or next build --webpack. See the Turbopack docs for configuration details. Create the app directory Next.js uses file-system routing, which means the routes in your application are determined by how you structure your files.Create an app folder. Then, inside app, create a layout.tsx file. This file is the root layout",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 5,
+        "characterCount": 510,
+        "timestamp": "2026-02-07T01:10:21.584Z"
+      }
+    },
+    {
+      "id": "installation-chunk-6",
+      "text": ". Then, inside app, create a layout.tsx file. This file is the root layout. It's required and must contain the <html> and <body> tags.app/layout.tsxTypeScriptJavaScriptTypeScriptexport default function RootLayout({ children, }: { children: React.ReactNode }) { return ( <html lang=\"en\"> <body>{children}</body> </html> ) }Create a home page app/page.tsx with some initial content:app/page.tsxTypeScriptJavaScriptTypeScriptexport default function Page() { return <h1>Hello, Next.js!</h1> }Both layout.tsx and page.tsx will be rendered when the user visits the root of your application (/). Good to know: If you forget to create the root layout, Next.js will automatically create this file when running the development server with next dev",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 6,
+        "characterCount": 737,
+        "timestamp": "2026-02-07T01:10:21.584Z"
+      }
+    },
+    {
+      "id": "installation-chunk-7",
+      "text": ". You can optionally use a src folder in the root of your project to separate your application's code from configuration files. Create the public folder (optional) Create a public folder at the root of your project to store static assets such as images, fonts, etc. Files inside public can then be referenced by your code starting from the base URL (/). You can then reference these assets using the root path (/). For example, public/profile.png can be referenced as /profile.png: app/page.tsxTypeScriptJavaScriptTypeScriptimport Image from 'next/image' export default function Page() { return <Image src=\"/profile.png\" alt=\"Profile\" width={100} height={100} /> } Run the development server Run npm run dev to start the development server",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 7,
+        "characterCount": 739,
+        "timestamp": "2026-02-07T01:10:21.584Z"
+      }
+    },
+    {
+      "id": "installation-chunk-8",
+      "text": ". Visit http://localhost:3000 to view your application. Edit the app/page.tsx file and save it to see the updated result in your browser. Set up TypeScript Minimum TypeScript version: v5.1.0 Next.js comes with built-in TypeScript support. To add TypeScript to your project, rename a file to .ts / .tsx and run next dev. Next.js will automatically install the necessary dependencies and add a tsconfig.json file with the recommended config options",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 8,
+        "characterCount": 446,
+        "timestamp": "2026-02-07T01:10:21.584Z"
+      }
+    },
+    {
+      "id": "installation-chunk-9",
+      "text": ". IDE Plugin Next.js includes a custom TypeScript plugin and type checker, which VSCode and other code editors can use for advanced type-checking and auto-completion.You can enable the plugin in VS Code by: Opening the command palette (Ctrl/⌘ + Shift + P) Searching for \"TypeScript: Select TypeScript Version\" Selecting \"Use Workspace Version\" See the TypeScript reference page for more information. Set up linting Next.js supports linting with either ESLint or Biome. Choose a linter and run it directly via package.json scripts",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 9,
+        "characterCount": 529,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "installation-chunk-10",
+      "text": ". Choose a linter and run it directly via package.json scripts. Use ESLint (comprehensive rules): package.json{ \"scripts\": { \"lint\": \"eslint\", \"lint:fix\": \"eslint --fix\" } } Or use Biome (fast linter + formatter): package.json{ \"scripts\": { \"lint\": \"biome check\", \"format\": \"biome format --write\" } } If your project previously used next lint, migrate your scripts to the ESLint CLI with the codemod: Terminalnpx @next/codemod@canary next-lint-to-eslint-cli . If you use ESLint, create an explicit config (recommended eslint.config.mjs). ESLint supports both the legacy .eslintrc.* and the newer eslint.config.mjs formats. See the ESLint API reference for a recommended setup",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 10,
+        "characterCount": 675,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "installation-chunk-11",
+      "text": ". See the ESLint API reference for a recommended setup. Good to know: Starting with Next.js 16, next build no longer runs the linter automatically. Instead, you can run your linter through NPM scripts. See the ESLint Plugin page for more information. Set up Absolute Imports and Module Path Aliases Next.js has in-built support for the \"paths\" and \"baseUrl\" options of tsconfig.json and jsconfig.json files. These options allow you to alias project directories to absolute paths, making it easier and cleaner to import modules",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 11,
+        "characterCount": 526,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "installation-chunk-12",
+      "text": ". For example: // Before import { Button } from '../../../components/button' // After import { Button } from '@/components/button' To configure absolute imports, add the baseUrl configuration option to your tsconfig.json or jsconfig.json file. For example: tsconfig.json or jsconfig.json{ \"compilerOptions\": { \"baseUrl\": \"src/\" } } In addition to configuring the baseUrl path, you can use the \"paths\" option to \"alias\" module paths",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 12,
+        "characterCount": 431,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "installation-chunk-13",
+      "text": ". For example, the following configuration maps @/components/* to components/*: tsconfig.json or jsconfig.json{ \"compilerOptions\": { \"baseUrl\": \"src/\", \"paths\": { \"@/styles/*\": [\"styles/*\"], \"@/components/*\": [\"components/*\"] } } } Each of the \"paths\" are relative to the baseUrl location.Was this helpful?supported.Send",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/getting-started/installation",
+        "title": "Installation",
+        "chunkIndex": 13,
+        "characterCount": 320,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-0",
+      "text": "App RouterGetting StartedLayouts and PagesCopy pageLayouts and PagesLast updated November 17, 2025Next.js uses file-system based routing, meaning you can use folders and files to define routes. This page will guide you through how to create layouts and pages, and link between them. Creating a page A page is UI that is rendered on a specific route. To create a page, add a page file inside the app directory and default export a React component. For example, to create an index page (/): app/page.tsxTypeScriptJavaScriptTypeScriptexport default function Page() { return <h1>Hello Next.js!</h1> } Creating a layout A layout is UI that is shared between multiple pages. On navigation, layouts preserve state, remain interactive, and do not rerender",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 0,
+        "characterCount": 747,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-1",
+      "text": ". On navigation, layouts preserve state, remain interactive, and do not rerender. You can define a layout by default exporting a React component from a layout file. The component should accept a children prop which can be a page or another layout",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 1,
+        "characterCount": 246,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-2",
+      "text": ". The component should accept a children prop which can be a page or another layout. For example, to create a layout that accepts your index page as child, add a layout file inside the app directory: app/layout.tsxTypeScriptJavaScriptTypeScriptexport default function DashboardLayout({ children, }: { children: React.ReactNode }) { return ( <html lang=\"en\"> <body> {/* Layout UI */} {/* Place children where you want to render a page or nested layout */} <main>{children}</main> </body> </html> ) } The layout above is called a root layout because it's defined at the root of the app directory. The root layout is required and must contain html and body tags. Creating a nested route A nested route is a route composed of multiple URL segments",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 2,
+        "characterCount": 743,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-3",
+      "text": ". Creating a nested route A nested route is a route composed of multiple URL segments. For example, the /blog/[slug] route is composed of three segments: / (Root Segment) blog (Segment) [slug] (Leaf Segment) In Next.js: Folders are used to define the route segments that map to URL segments. Files (like page and layout) are used to create UI that is shown for a segment. To create nested routes, you can nest folders inside each other. For example, to add a route for /blog, create a folder called blog in the app directory",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 3,
+        "characterCount": 524,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-4",
+      "text": ". For example, to add a route for /blog, create a folder called blog in the app directory. Then, to make /blog publicly accessible, add a page.tsx file: app/blog/page.tsxTypeScriptJavaScriptTypeScript// Dummy imports import { getPosts } from '@/lib/posts' import { Post } from '@/ui/post' export default async function Page() { const posts = await getPosts() return ( <ul> {posts.map((post) => ( <Post key={post.id} post={post} /> ))} </ul> ) } You can continue nesting folders to create nested routes",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 4,
+        "characterCount": 501,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-5",
+      "text": ". For example, to create a route for a specific blog post, create a new [slug] folder inside blog and add a page file: app/blog/[slug]/page.tsxTypeScriptJavaScriptTypeScriptfunction generateStaticParams() {} export default function Page() { return <h1>Hello, Blog Post Page!</h1> } Wrapping a folder name in square brackets (e.g. [slug]) creates a dynamic route segment which is used to generate multiple pages from data. e.g. blog posts, product pages, etc. Nesting layouts By default, layouts in the folder hierarchy are also nested, which means they wrap child layouts via their children prop. You can nest layouts by adding layout inside specific route segments (folders)",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 5,
+        "characterCount": 675,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-6",
+      "text": ". You can nest layouts by adding layout inside specific route segments (folders). For example, to create a layout for the /blog route, add a new layout file inside the blog folder. app/blog/layout.tsxTypeScriptJavaScriptTypeScriptexport default function BlogLayout({ children, }: { children: React.ReactNode }) { return <section>{children}</section> } If you were to combine the two layouts above, the root layout (app/layout.js) would wrap the blog layout (app/blog/layout.js), which would wrap the blog (app/blog/page.js) and blog post page (app/blog/[slug]/page.js). Creating a dynamic segment Dynamic segments allow you to create routes that are generated from data",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 6,
+        "characterCount": 669,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-7",
+      "text": ". For example, instead of manually creating a route for each individual blog post, you can create a dynamic segment to generate the routes based on blog post data. To create a dynamic segment, wrap the segment (folder) name in square brackets: [segmentName]. For example, in the app/blog/[slug]/page.tsx route, the [slug] is the dynamic segment. app/blog/[slug]/page.tsxTypeScriptJavaScriptTypeScriptexport default async function BlogPostPage({ params, }: { params: Promise<{ slug: string }> }) { const { slug } = await params const post = await getPost(slug) return ( <div> <h1>{post.title}</h1> <p>{post.content}</p> </div> ) } Learn more about Dynamic Segments and the params props",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 7,
+        "characterCount": 684,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-8",
+      "text": ". Nested layouts within Dynamic Segments, can also access the params props. Rendering with search params In a Server Component page, you can access search parameters using the searchParams prop: app/page.tsxTypeScriptJavaScriptTypeScriptexport default async function Page({ searchParams, }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) { const filters = (await searchParams).filters } Using searchParams opts your page into dynamic rendering because it requires an incoming request to read the search parameters from. Client Components can read search params using the useSearchParams hook. Learn more about useSearchParams in statically rendered and dynamically rendered routes",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 8,
+        "characterCount": 710,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-9",
+      "text": ". Learn more about useSearchParams in statically rendered and dynamically rendered routes. What to use and when Use the searchParams prop when you need search parameters to load data for the page (e.g. pagination, filtering from a database). Use useSearchParams when search parameters are used only on the client (e.g. filtering a list already loaded via props). As a small optimization, you can use new URLSearchParams(window.location.search) in callbacks or event handlers to read search params without triggering re-renders. Linking between pages You can use the <Link> component to navigate between routes. <Link> is a built-in Next.js component that extends the HTML <a> tag to provide prefetching and client-side navigation",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 9,
+        "characterCount": 729,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-10",
+      "text": ". For example, to generate a list of blog posts, import <Link> from next/link and pass a href prop to the component: app/ui/post.tsxTypeScriptJavaScriptTypeScriptimport Link from 'next/link' export default async function Post({ post }) { const posts = await getPosts() return ( <ul> {posts.map((post) => ( <li key={post.slug}> <Link href={`/blog/${post.slug}`}>{post.title}</Link> </li> ))} </ul> ) } Good to know: <Link> is the primary way to navigate between routes in Next.js. You can also use the useRouter hook for more advanced navigation. Route Props Helpers Next.js exposes utility types that infer params and named slots from your route structure: PageProps: Props for page components, including params and searchParams",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 10,
+        "characterCount": 728,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-11",
+      "text": ". LayoutProps: Props for layout components, including children and any named slots (e.g. folders like @analytics). These are globally available helpers, generated when running either next dev, next build or next typegen. app/blog/[slug]/page.tsxexport default async function Page(props: PageProps<'/blog/[slug]'>) { const { slug } = await props.params return <h1>Blog post: {slug}</h1> } app/dashboard/layout.tsxexport default function Layout(props: LayoutProps<'/dashboard'>) { return ( <section> {props.children} {/* If you have app/dashboard/@analytics, it appears as a typed slot: */} {/* {props.analytics} */} </section> ) } Good to know Static routes resolve params to {}. PageProps, LayoutProps are global helpers — no imports required",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 11,
+        "characterCount": 742,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-12",
+      "text": ". PageProps, LayoutProps are global helpers — no imports required. Types are generated during next dev, next build or next typegen",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 12,
+        "characterCount": 130,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "routing-fundamentals-chunk-13",
+      "text": ". Types are generated during next dev, next build or next typegen. API ReferenceLearn more about the features mentioned in this page by reading the API Reference.Linking and NavigatingLearn how the built-in navigation optimizations work, including prefetching, prerendering, and client-side navigation, and how to optimize navigation for dynamic routes and slow networks.layout.jsAPI reference for the layout.js file.page.jsAPI reference for the page.js file.Link ComponentEnable fast client-side navigation with the built-in `next/link` component.Dynamic SegmentsDynamic Route Segments can be used to programmatically generate route segments from dynamic data.Was this helpful?supported.Send",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing",
+        "title": "Routing Fundamentals",
+        "chunkIndex": 13,
+        "characterCount": 692,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-0",
+      "text": "App RouterGetting StartedServer and Client ComponentsCopy pageServer and Client ComponentsLast updated January 26, 2026By default, layouts and pages are Server Components, which lets you fetch data and render parts of your UI on the server, optionally cache the result, and stream it to the client. When you need interactivity or browser APIs, you can use Client Components to layer in functionality. This page explains how Server and Client Components work in Next.js and when to use them, with examples of how to compose them together in your application. When to use Server and Client Components? The client and server environments have different capabilities",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 0,
+        "characterCount": 662,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-1",
+      "text": ". Server and Client components allow you to run logic in each environment depending on your use case. Use Client Components when you need: State and event handlers. E.g. onClick, onChange. Lifecycle logic. E.g. useEffect. Browser-only APIs. E.g. localStorage, window, Navigator.geolocation, etc. Custom hooks. Use Server Components when you need: Fetch data from databases or APIs close to the source. Use API keys, tokens, and other secrets without exposing them to the client. Reduce the amount of JavaScript sent to the browser. Improve the First Contentful Paint (FCP), and stream content progressively to the client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 1,
+        "characterCount": 620,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-2",
+      "text": ". Improve the First Contentful Paint (FCP), and stream content progressively to the client. For example, the <Page> component is a Server Component that fetches data about a post, and passes it as props to the <LikeButton> which handles client-side interactivity. app/[id]/page.tsxTypeScriptJavaScriptTypeScriptimport LikeButton from '@/app/ui/like-button' import { getPost } from '@/lib/data' export default async function Page({ params, }: { params: Promise<{ id: string }> }) { const { id } = await params const post = await getPost(id) return ( <div> <main> <h1>{post.title}</h1> {/* ..",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 2,
+        "characterCount": 590,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-3",
+      "text": ". */} <LikeButton likes={post.likes} /> </main> </div> ) } app/ui/like-button.tsxTypeScriptJavaScriptTypeScript'use client' import { useState } from 'react' export default function LikeButton({ likes }: { likes: number }) { // ... } How do Server and Client Components work in Next.js? On the server On the server, Next.js uses React's APIs to orchestrate rendering. The rendering work is split into chunks, by individual route segments (layouts and pages): Server Components are rendered into a special data format called the React Server Component Payload (RSC Payload). Client Components and the RSC Payload are used to pre-render HTML",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 3,
+        "characterCount": 638,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-4",
+      "text": ". Client Components and the RSC Payload are used to pre-render HTML. What is the React Server Component Payload (RSC)? The RSC Payload is a compact binary representation of the rendered React Server Components tree. It's used by React on the client to update the browser's DOM. The RSC Payload contains: The rendered result of Server Components Placeholders for where Client Components should be rendered and references to their JavaScript files Any props passed from a Server Component to a Client Component On the client (first load) Then, on the client: HTML is used to immediately show a fast non-interactive preview of the route to the user. RSC Payload is used to reconcile the Client and Server Component trees",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 4,
+        "characterCount": 717,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-5",
+      "text": ". RSC Payload is used to reconcile the Client and Server Component trees. JavaScript is used to hydrate Client Components and make the application interactive. What is hydration? Hydration is React's process for attaching event handlers to the DOM, to make the static HTML interactive. Subsequent Navigations On subsequent navigations: The RSC Payload is prefetched and cached for instant navigation. Client Components are rendered entirely on the client, without the server-rendered HTML. Examples Using Client Components You can create a Client Component by adding the \"use client\" directive at the top of the file, above your imports",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 5,
+        "characterCount": 636,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-6",
+      "text": ". app/ui/counter.tsxTypeScriptJavaScriptTypeScript'use client' import { useState } from 'react' export default function Counter() { const [count, setCount] = useState(0) return ( <div> <p>{count} likes</p> <button onClick={() => setCount(count + 1)}>Click me</button> </div> ) } \"use client\" is used to declare a boundary between the Server and Client module graphs (trees). Once a file is marked with \"use client\", all its imports and child components are considered part of the client bundle. This means you don't need to add the directive to every component that is intended for the client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 6,
+        "characterCount": 592,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-7",
+      "text": ". This means you don't need to add the directive to every component that is intended for the client. Reducing JS bundle size To reduce the size of your client JavaScript bundles, add 'use client' to specific interactive components instead of marking large parts of your UI as Client Components. For example, the <Layout> component contains mostly static elements like a logo and navigation links, but includes an interactive search bar. <Search /> is interactive and needs to be a Client Component, however, the rest of the layout can remain a Server Component",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 7,
+        "characterCount": 560,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-8",
+      "text": ". app/layout.tsxTypeScriptJavaScriptTypeScript// Client Component import Search from './search' // Server Component import Logo from './logo' // Layout is a Server Component by default export default function Layout({ children }: { children: React.ReactNode }) { return ( <> <nav> <Logo /> <Search /> </nav> <main>{children}</main> </> ) } app/ui/search.tsxTypeScriptJavaScriptTypeScript'use client' export default function Search() { // ... } Passing data from Server to Client Components You can pass data from Server Components to Client Components using props",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 8,
+        "characterCount": 563,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-9",
+      "text": ". app/[id]/page.tsxTypeScriptJavaScriptTypeScriptimport LikeButton from '@/app/ui/like-button' import { getPost } from '@/lib/data' export default async function Page({ params, }: { params: Promise<{ id: string }> }) { const { id } = await params const post = await getPost(id) return <LikeButton likes={post.likes} /> } app/ui/like-button.tsxTypeScriptJavaScriptTypeScript'use client' export default function LikeButton({ likes }: { likes: number }) { // ... } Alternatively, you can stream data from a Server Component to a Client Component with the use Hook. See an example. Good to know: Props passed to Client Components need to be serializable by React",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 9,
+        "characterCount": 658,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-10",
+      "text": ". See an example. Good to know: Props passed to Client Components need to be serializable by React. Interleaving Server and Client Components You can pass Server Components as a prop to a Client Component. This allows you to visually nest server-rendered UI within Client components. A common pattern is to use children to create a slot in a <ClientComponent>. For example, a <Cart> component that fetches data on the server, inside a <Modal> component that uses client state to toggle visibility",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 10,
+        "characterCount": 496,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-11",
+      "text": ". app/ui/modal.tsxTypeScriptJavaScriptTypeScript'use client' export default function Modal({ children }: { children: React.ReactNode }) { return <div>{children}</div> } Then, in a parent Server Component (e.g.<Page>), you can pass a <Cart> as the child of the <Modal>: app/page.tsxTypeScriptJavaScriptTypeScriptimport Modal from './ui/modal' import Cart from './ui/cart' export default function Page() { return ( <Modal> <Cart /> </Modal> ) } In this pattern, all Server Components will be rendered on the server ahead of time, including those as props. The resulting RSC payload will contain references of where Client Components should be rendered within the component tree",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 11,
+        "characterCount": 675,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-12",
+      "text": ". Context providers React context is commonly used to share global state like the current theme. However, React context is not supported in Server Components. To use context, create a Client Component that accepts children: app/theme-provider.tsxTypeScriptJavaScriptTypeScript'use client' import { createContext } from 'react' export const ThemeContext = createContext({}) export default function ThemeProvider({ children, }: { children: React.ReactNode }) { return <ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider> } Then, import it into a Server Component (e.g",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 12,
+        "characterCount": 583,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-13",
+      "text": ". layout): app/layout.tsxTypeScriptJavaScriptTypeScriptimport ThemeProvider from './theme-provider' export default function RootLayout({ children, }: { children: React.ReactNode }) { return ( <html> <body> <ThemeProvider>{children}</ThemeProvider> </body> </html> ) } Your Server Component will now be able to directly render your provider, and all other Client Components throughout your app will be able to consume this context. Good to know: You should render providers as deep as possible in the tree – notice how ThemeProvider only wraps {children} instead of the entire <html> document. This makes it easier for Next.js to optimize the static parts of your Server Components",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 13,
+        "characterCount": 680,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-14",
+      "text": ". This makes it easier for Next.js to optimize the static parts of your Server Components. Sharing data with context and React.cache You can share fetched data across both Server and Client Components by combining React.cache with context providers",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 14,
+        "characterCount": 248,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-15",
+      "text": ". Create a cached function that fetches data: app/lib/user.tsTypeScriptJavaScriptTypeScriptimport { cache } from 'react' export const getUser = cache(async () => { const res = await fetch('https://api.example.com/user') return res.json() }) Create a context provider that stores the promise: app/user-provider.tsxTypeScriptJavaScriptTypeScript'use client' import { createContext } from 'react' type User = { id: string name: string } export const UserContext = createContext<Promise<User> | null>(null) export default function UserProvider({ children, userPromise, }: { children: React.ReactNode userPromise: Promise<User> }) { return <UserContext value={userPromise}>{children}</UserContext> } In a layout, pass the promise to the provider without",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 15,
+        "characterCount": 748,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-16",
+      "text": "} In a layout, pass the promise to the provider without awaiting: app/layout.tsxTypeScriptJavaScriptTypeScriptimport UserProvider from './user-provider' import { getUser } from './lib/user' export default function RootLayout({ children, }: { children: React.ReactNode }) { const userPromise = getUser() // Don't await return ( <html> <body> <UserProvider userPromise={userPromise}>{children}</UserProvider> </body> </html> ) } Client Components use use() to resolve the promise from context, wrapped in <Suspense> for fallback UI: app/ui/profile.tsxTypeScriptJavaScriptTypeScript'use client' import { use, useContext } from 'react' import { UserContext } from '../user-provider' export function Profile() { const userPromise =",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 16,
+        "characterCount": 726,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-17",
+      "text": "import { UserContext } from '../user-provider' export function Profile() { const userPromise = useContext(UserContext) if (!userPromise) { throw new Error('useContext must be used within a UserProvider') } const user = use(userPromise) return <p>Welcome, {user.name}</p> } app/page.tsxTypeScriptJavaScriptTypeScriptimport { Suspense } from 'react' import { Profile } from './ui/profile' export default function Page() { return ( <Suspense fallback={<div>Loading profile...</div>}> <Profile /> </Suspense> ) } Server Components can also call getUser() directly: app/dashboard/page.tsxTypeScriptJavaScriptTypeScriptimport { getUser } from '../lib/user' export default async function DashboardPage() { const user = await getUser() // Cached - same",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 17,
+        "characterCount": 744,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-18",
+      "text": "export default async function DashboardPage() { const user = await getUser() // Cached - same request, no duplicate fetch return <h1>Dashboard for {user.name}</h1> } Since getUser is wrapped with React.cache, multiple calls within the same request return the same memoized result, whether called directly in Server Components or resolved via context in Client Components",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 18,
+        "characterCount": 370,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-19",
+      "text": ". Good to know: React.cache is scoped to the current request only. Each request gets its own memoization scope with no sharing between requests. Third-party components When using a third-party component that relies on client-only features, you can wrap it in a Client Component to ensure it works as expected. For example, the <Carousel /> can be imported from the acme-carousel package. This component uses useState, but it doesn't yet have the \"use client\" directive",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 19,
+        "characterCount": 468,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-20",
+      "text": ". This component uses useState, but it doesn't yet have the \"use client\" directive. If you use <Carousel /> within a Client Component, it will work as expected: app/gallery.tsxTypeScriptJavaScriptTypeScript'use client' import { useState } from 'react' import { Carousel } from 'acme-carousel' export default function Gallery() { const [isOpen, setIsOpen] = useState(false) return ( <div> <button onClick={() => setIsOpen(true)}>View pictures</button> {/* Works, since Carousel is used within a Client Component */} {isOpen && <Carousel />} </div> ) } However, if you try to use it directly within a Server Component, you'll see an error. This is because Next.js doesn't know <Carousel /> is using client-only features",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 20,
+        "characterCount": 717,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-21",
+      "text": ". To fix this, you can wrap third-party components that rely on client-only features in your own Client Components: app/carousel.tsxTypeScriptJavaScriptTypeScript'use client' import { Carousel } from 'acme-carousel' export default Carousel Now, you can use <Carousel /> directly within a Server Component: app/page.tsxTypeScriptJavaScriptTypeScriptimport Carousel from './carousel' export default function Page() { return ( <div> <p>View pictures</p> {/* Works, since Carousel is a Client Component */} <Carousel /> </div> ) } Advice for Library Authors If you’re building a component library, add the \"use client\" directive to entry points that rely on client-only features",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 21,
+        "characterCount": 674,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-22",
+      "text": ". This lets your users import components into Server Components without needing to create wrappers. It's worth noting some bundlers might strip out \"use client\" directives. You can find an example of how to configure esbuild to include the \"use client\" directive in the React Wrap Balancer and Vercel Analytics repositories. Preventing environment poisoning JavaScript modules can be shared between both Server and Client Components modules. This means it's possible to accidentally import server-only code into the client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 22,
+        "characterCount": 522,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-23",
+      "text": ". This means it's possible to accidentally import server-only code into the client. For example, consider the following function: lib/data.tsTypeScriptJavaScriptTypeScriptexport async function getData() { const res = await fetch('https://external-service.com/data', { headers: { authorization: process.env.API_KEY, }, }) return res.json() } This function contains an API_KEY that should never be exposed to the client. In Next.js, only environment variables prefixed with NEXT_PUBLIC_ are included in the client bundle. If variables are not prefixed, Next.js replaces them with an empty string. As a result, even though getData() can be imported and executed on the client, it won't work as expected",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 23,
+        "characterCount": 699,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-24",
+      "text": ". To prevent accidental usage in Client Components, you can use the server-only package. Then, import the package into a file that contains server-only code: lib/data.jsimport 'server-only' export async function getData() { const res = await fetch('https://external-service.com/data', { headers: { authorization: process.env.API_KEY, }, }) return res.json() } Now, if you try to import the module into a Client Component, there will be a build-time error. The corresponding client-only package can be used to mark modules that contain client-only logic like code that accesses the window object. In Next.js, installing server-only or client-only is optional",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 24,
+        "characterCount": 657,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-25",
+      "text": ". In Next.js, installing server-only or client-only is optional. However, if your linting rules flag extraneous dependencies, you may install them to avoid issues. pnpmnpmyarnbunTerminalpnpm add server-only Next.js handles server-only and client-only imports internally to provide clearer error messages when a module is used in the wrong environment. The contents of these packages from NPM are not used by Next.js",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 25,
+        "characterCount": 415,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "server-components-chunk-26",
+      "text": ". The contents of these packages from NPM are not used by Next.js. Next.js also provides its own type declarations for server-only and client-only, for TypeScript configurations where noUncheckedSideEffectImports is active.Next StepsLearn more about the APIs mentioned in this page.use clientLearn how to use the use client directive to render a component on the client.Was this helpful?supported.Send",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/server-components",
+        "title": "Server Components",
+        "chunkIndex": 26,
+        "characterCount": 401,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-0",
+      "text": "App RouterGetting StartedServer and Client ComponentsCopy pageServer and Client ComponentsLast updated January 26, 2026By default, layouts and pages are Server Components, which lets you fetch data and render parts of your UI on the server, optionally cache the result, and stream it to the client. When you need interactivity or browser APIs, you can use Client Components to layer in functionality. This page explains how Server and Client Components work in Next.js and when to use them, with examples of how to compose them together in your application. When to use Server and Client Components? The client and server environments have different capabilities",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 0,
+        "characterCount": 662,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-1",
+      "text": ". Server and Client components allow you to run logic in each environment depending on your use case. Use Client Components when you need: State and event handlers. E.g. onClick, onChange. Lifecycle logic. E.g. useEffect. Browser-only APIs. E.g. localStorage, window, Navigator.geolocation, etc. Custom hooks. Use Server Components when you need: Fetch data from databases or APIs close to the source. Use API keys, tokens, and other secrets without exposing them to the client. Reduce the amount of JavaScript sent to the browser. Improve the First Contentful Paint (FCP), and stream content progressively to the client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 1,
+        "characterCount": 620,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-2",
+      "text": ". Improve the First Contentful Paint (FCP), and stream content progressively to the client. For example, the <Page> component is a Server Component that fetches data about a post, and passes it as props to the <LikeButton> which handles client-side interactivity. app/[id]/page.tsxTypeScriptJavaScriptTypeScriptimport LikeButton from '@/app/ui/like-button' import { getPost } from '@/lib/data' export default async function Page({ params, }: { params: Promise<{ id: string }> }) { const { id } = await params const post = await getPost(id) return ( <div> <main> <h1>{post.title}</h1> {/* ..",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 2,
+        "characterCount": 590,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-3",
+      "text": ". */} <LikeButton likes={post.likes} /> </main> </div> ) } app/ui/like-button.tsxTypeScriptJavaScriptTypeScript'use client' import { useState } from 'react' export default function LikeButton({ likes }: { likes: number }) { // ... } How do Server and Client Components work in Next.js? On the server On the server, Next.js uses React's APIs to orchestrate rendering. The rendering work is split into chunks, by individual route segments (layouts and pages): Server Components are rendered into a special data format called the React Server Component Payload (RSC Payload). Client Components and the RSC Payload are used to pre-render HTML",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 3,
+        "characterCount": 638,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-4",
+      "text": ". Client Components and the RSC Payload are used to pre-render HTML. What is the React Server Component Payload (RSC)? The RSC Payload is a compact binary representation of the rendered React Server Components tree. It's used by React on the client to update the browser's DOM. The RSC Payload contains: The rendered result of Server Components Placeholders for where Client Components should be rendered and references to their JavaScript files Any props passed from a Server Component to a Client Component On the client (first load) Then, on the client: HTML is used to immediately show a fast non-interactive preview of the route to the user. RSC Payload is used to reconcile the Client and Server Component trees",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 4,
+        "characterCount": 717,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-5",
+      "text": ". RSC Payload is used to reconcile the Client and Server Component trees. JavaScript is used to hydrate Client Components and make the application interactive. What is hydration? Hydration is React's process for attaching event handlers to the DOM, to make the static HTML interactive. Subsequent Navigations On subsequent navigations: The RSC Payload is prefetched and cached for instant navigation. Client Components are rendered entirely on the client, without the server-rendered HTML. Examples Using Client Components You can create a Client Component by adding the \"use client\" directive at the top of the file, above your imports",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 5,
+        "characterCount": 636,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-6",
+      "text": ". app/ui/counter.tsxTypeScriptJavaScriptTypeScript'use client' import { useState } from 'react' export default function Counter() { const [count, setCount] = useState(0) return ( <div> <p>{count} likes</p> <button onClick={() => setCount(count + 1)}>Click me</button> </div> ) } \"use client\" is used to declare a boundary between the Server and Client module graphs (trees). Once a file is marked with \"use client\", all its imports and child components are considered part of the client bundle. This means you don't need to add the directive to every component that is intended for the client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 6,
+        "characterCount": 592,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-7",
+      "text": ". This means you don't need to add the directive to every component that is intended for the client. Reducing JS bundle size To reduce the size of your client JavaScript bundles, add 'use client' to specific interactive components instead of marking large parts of your UI as Client Components. For example, the <Layout> component contains mostly static elements like a logo and navigation links, but includes an interactive search bar. <Search /> is interactive and needs to be a Client Component, however, the rest of the layout can remain a Server Component",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 7,
+        "characterCount": 560,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-8",
+      "text": ". app/layout.tsxTypeScriptJavaScriptTypeScript// Client Component import Search from './search' // Server Component import Logo from './logo' // Layout is a Server Component by default export default function Layout({ children }: { children: React.ReactNode }) { return ( <> <nav> <Logo /> <Search /> </nav> <main>{children}</main> </> ) } app/ui/search.tsxTypeScriptJavaScriptTypeScript'use client' export default function Search() { // ... } Passing data from Server to Client Components You can pass data from Server Components to Client Components using props",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 8,
+        "characterCount": 563,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-9",
+      "text": ". app/[id]/page.tsxTypeScriptJavaScriptTypeScriptimport LikeButton from '@/app/ui/like-button' import { getPost } from '@/lib/data' export default async function Page({ params, }: { params: Promise<{ id: string }> }) { const { id } = await params const post = await getPost(id) return <LikeButton likes={post.likes} /> } app/ui/like-button.tsxTypeScriptJavaScriptTypeScript'use client' export default function LikeButton({ likes }: { likes: number }) { // ... } Alternatively, you can stream data from a Server Component to a Client Component with the use Hook. See an example. Good to know: Props passed to Client Components need to be serializable by React",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 9,
+        "characterCount": 658,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-10",
+      "text": ". See an example. Good to know: Props passed to Client Components need to be serializable by React. Interleaving Server and Client Components You can pass Server Components as a prop to a Client Component. This allows you to visually nest server-rendered UI within Client components. A common pattern is to use children to create a slot in a <ClientComponent>. For example, a <Cart> component that fetches data on the server, inside a <Modal> component that uses client state to toggle visibility",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 10,
+        "characterCount": 496,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-11",
+      "text": ". app/ui/modal.tsxTypeScriptJavaScriptTypeScript'use client' export default function Modal({ children }: { children: React.ReactNode }) { return <div>{children}</div> } Then, in a parent Server Component (e.g.<Page>), you can pass a <Cart> as the child of the <Modal>: app/page.tsxTypeScriptJavaScriptTypeScriptimport Modal from './ui/modal' import Cart from './ui/cart' export default function Page() { return ( <Modal> <Cart /> </Modal> ) } In this pattern, all Server Components will be rendered on the server ahead of time, including those as props. The resulting RSC payload will contain references of where Client Components should be rendered within the component tree",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 11,
+        "characterCount": 675,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-12",
+      "text": ". Context providers React context is commonly used to share global state like the current theme. However, React context is not supported in Server Components. To use context, create a Client Component that accepts children: app/theme-provider.tsxTypeScriptJavaScriptTypeScript'use client' import { createContext } from 'react' export const ThemeContext = createContext({}) export default function ThemeProvider({ children, }: { children: React.ReactNode }) { return <ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider> } Then, import it into a Server Component (e.g",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 12,
+        "characterCount": 583,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-13",
+      "text": ". layout): app/layout.tsxTypeScriptJavaScriptTypeScriptimport ThemeProvider from './theme-provider' export default function RootLayout({ children, }: { children: React.ReactNode }) { return ( <html> <body> <ThemeProvider>{children}</ThemeProvider> </body> </html> ) } Your Server Component will now be able to directly render your provider, and all other Client Components throughout your app will be able to consume this context. Good to know: You should render providers as deep as possible in the tree – notice how ThemeProvider only wraps {children} instead of the entire <html> document. This makes it easier for Next.js to optimize the static parts of your Server Components",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 13,
+        "characterCount": 680,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-14",
+      "text": ". This makes it easier for Next.js to optimize the static parts of your Server Components. Sharing data with context and React.cache You can share fetched data across both Server and Client Components by combining React.cache with context providers",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 14,
+        "characterCount": 248,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-15",
+      "text": ". Create a cached function that fetches data: app/lib/user.tsTypeScriptJavaScriptTypeScriptimport { cache } from 'react' export const getUser = cache(async () => { const res = await fetch('https://api.example.com/user') return res.json() }) Create a context provider that stores the promise: app/user-provider.tsxTypeScriptJavaScriptTypeScript'use client' import { createContext } from 'react' type User = { id: string name: string } export const UserContext = createContext<Promise<User> | null>(null) export default function UserProvider({ children, userPromise, }: { children: React.ReactNode userPromise: Promise<User> }) { return <UserContext value={userPromise}>{children}</UserContext> } In a layout, pass the promise to the provider without",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 15,
+        "characterCount": 748,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-16",
+      "text": "} In a layout, pass the promise to the provider without awaiting: app/layout.tsxTypeScriptJavaScriptTypeScriptimport UserProvider from './user-provider' import { getUser } from './lib/user' export default function RootLayout({ children, }: { children: React.ReactNode }) { const userPromise = getUser() // Don't await return ( <html> <body> <UserProvider userPromise={userPromise}>{children}</UserProvider> </body> </html> ) } Client Components use use() to resolve the promise from context, wrapped in <Suspense> for fallback UI: app/ui/profile.tsxTypeScriptJavaScriptTypeScript'use client' import { use, useContext } from 'react' import { UserContext } from '../user-provider' export function Profile() { const userPromise =",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 16,
+        "characterCount": 726,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-17",
+      "text": "import { UserContext } from '../user-provider' export function Profile() { const userPromise = useContext(UserContext) if (!userPromise) { throw new Error('useContext must be used within a UserProvider') } const user = use(userPromise) return <p>Welcome, {user.name}</p> } app/page.tsxTypeScriptJavaScriptTypeScriptimport { Suspense } from 'react' import { Profile } from './ui/profile' export default function Page() { return ( <Suspense fallback={<div>Loading profile...</div>}> <Profile /> </Suspense> ) } Server Components can also call getUser() directly: app/dashboard/page.tsxTypeScriptJavaScriptTypeScriptimport { getUser } from '../lib/user' export default async function DashboardPage() { const user = await getUser() // Cached - same",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 17,
+        "characterCount": 744,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-18",
+      "text": "export default async function DashboardPage() { const user = await getUser() // Cached - same request, no duplicate fetch return <h1>Dashboard for {user.name}</h1> } Since getUser is wrapped with React.cache, multiple calls within the same request return the same memoized result, whether called directly in Server Components or resolved via context in Client Components",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 18,
+        "characterCount": 370,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-19",
+      "text": ". Good to know: React.cache is scoped to the current request only. Each request gets its own memoization scope with no sharing between requests. Third-party components When using a third-party component that relies on client-only features, you can wrap it in a Client Component to ensure it works as expected. For example, the <Carousel /> can be imported from the acme-carousel package. This component uses useState, but it doesn't yet have the \"use client\" directive",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 19,
+        "characterCount": 468,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-20",
+      "text": ". This component uses useState, but it doesn't yet have the \"use client\" directive. If you use <Carousel /> within a Client Component, it will work as expected: app/gallery.tsxTypeScriptJavaScriptTypeScript'use client' import { useState } from 'react' import { Carousel } from 'acme-carousel' export default function Gallery() { const [isOpen, setIsOpen] = useState(false) return ( <div> <button onClick={() => setIsOpen(true)}>View pictures</button> {/* Works, since Carousel is used within a Client Component */} {isOpen && <Carousel />} </div> ) } However, if you try to use it directly within a Server Component, you'll see an error. This is because Next.js doesn't know <Carousel /> is using client-only features",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 20,
+        "characterCount": 717,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-21",
+      "text": ". To fix this, you can wrap third-party components that rely on client-only features in your own Client Components: app/carousel.tsxTypeScriptJavaScriptTypeScript'use client' import { Carousel } from 'acme-carousel' export default Carousel Now, you can use <Carousel /> directly within a Server Component: app/page.tsxTypeScriptJavaScriptTypeScriptimport Carousel from './carousel' export default function Page() { return ( <div> <p>View pictures</p> {/* Works, since Carousel is a Client Component */} <Carousel /> </div> ) } Advice for Library Authors If you’re building a component library, add the \"use client\" directive to entry points that rely on client-only features",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 21,
+        "characterCount": 674,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-22",
+      "text": ". This lets your users import components into Server Components without needing to create wrappers. It's worth noting some bundlers might strip out \"use client\" directives. You can find an example of how to configure esbuild to include the \"use client\" directive in the React Wrap Balancer and Vercel Analytics repositories. Preventing environment poisoning JavaScript modules can be shared between both Server and Client Components modules. This means it's possible to accidentally import server-only code into the client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 22,
+        "characterCount": 522,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-23",
+      "text": ". This means it's possible to accidentally import server-only code into the client. For example, consider the following function: lib/data.tsTypeScriptJavaScriptTypeScriptexport async function getData() { const res = await fetch('https://external-service.com/data', { headers: { authorization: process.env.API_KEY, }, }) return res.json() } This function contains an API_KEY that should never be exposed to the client. In Next.js, only environment variables prefixed with NEXT_PUBLIC_ are included in the client bundle. If variables are not prefixed, Next.js replaces them with an empty string. As a result, even though getData() can be imported and executed on the client, it won't work as expected",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 23,
+        "characterCount": 699,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-24",
+      "text": ". To prevent accidental usage in Client Components, you can use the server-only package. Then, import the package into a file that contains server-only code: lib/data.jsimport 'server-only' export async function getData() { const res = await fetch('https://external-service.com/data', { headers: { authorization: process.env.API_KEY, }, }) return res.json() } Now, if you try to import the module into a Client Component, there will be a build-time error. The corresponding client-only package can be used to mark modules that contain client-only logic like code that accesses the window object. In Next.js, installing server-only or client-only is optional",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 24,
+        "characterCount": 657,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-25",
+      "text": ". In Next.js, installing server-only or client-only is optional. However, if your linting rules flag extraneous dependencies, you may install them to avoid issues. pnpmnpmyarnbunTerminalpnpm add server-only Next.js handles server-only and client-only imports internally to provide clearer error messages when a module is used in the wrong environment. The contents of these packages from NPM are not used by Next.js",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 25,
+        "characterCount": 415,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "client-components-chunk-26",
+      "text": ". The contents of these packages from NPM are not used by Next.js. Next.js also provides its own type declarations for server-only and client-only, for TypeScript configurations where noUncheckedSideEffectImports is active.Next StepsLearn more about the APIs mentioned in this page.use clientLearn how to use the use client directive to render a component on the client.Was this helpful?supported.Send",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/rendering/client-components",
+        "title": "Client Components",
+        "chunkIndex": 26,
+        "characterCount": 401,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-0",
+      "text": "App RouterGetting StartedFetching DataCopy pageFetching DataLast updated January 27, 2026This page will walk you through how you can fetch data in Server and Client Components, and how to stream components that depend on data. Fetching data Server Components You can fetch data in Server Components using any asynchronous I/O, such as: The fetch API An ORM or database Reading from the filesystem using Node.js APIs like fs With the fetch API To fetch data with the fetch API, turn your component into an asynchronous function, and await the fetch call",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 0,
+        "characterCount": 552,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-1",
+      "text": ". For example: app/blog/page.tsxTypeScriptJavaScriptTypeScriptexport default async function Page() { const data = await fetch('https://api.vercel.app/blog') const posts = await data.json() return ( <ul> {posts.map((post) => ( <li key={post.id}>{post.title}</li> ))} </ul> ) } Good to know: fetch responses are not cached by default. However, Next.js will pre-render the route and the output will be cached for improved performance. If you'd like to opt into dynamic rendering, use the { cache: 'no-store' } option. See the fetch API Reference. During development, you can log fetch calls for better visibility and debugging. See the logging API reference",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 1,
+        "characterCount": 654,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-2",
+      "text": ". See the logging API reference. With an ORM or database Since Server Components are rendered on the server, you can safely make database queries using an ORM or database client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 2,
+        "characterCount": 177,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-3",
+      "text": ". Turn your component into an asynchronous function, and await the call: app/blog/page.tsxTypeScriptJavaScriptTypeScriptimport { db, posts } from '@/lib/db' export default async function Page() { const allPosts = await db.select().from(posts) return ( <ul> {allPosts.map((post) => ( <li key={post.id}>{post.title}</li> ))} </ul> ) } Client Components There are two ways to fetch data in Client Components, using: React's use hook A community library like SWR or React Query Streaming data with the use hook You can use React's use hook to stream data from the server to client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 3,
+        "characterCount": 576,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-4",
+      "text": ". Start by fetching data in your Server component, and pass the promise to your Client Component as prop: app/blog/page.tsxTypeScriptJavaScriptTypeScriptimport Posts from '@/app/ui/posts' import { Suspense } from 'react' export default function Page() { // Don't await the data fetching function const posts = getPosts() return ( <Suspense fallback={<div>Loading...</div>}> <Posts posts={posts} /> </Suspense> ) } Then, in your Client Component, use the use hook to read the promise: app/ui/posts.tsxTypeScriptJavaScriptTypeScript'use client' import { use } from 'react' export default function Posts({ posts, }: { posts: Promise<{ id: string; title: string }[]> }) { const allPosts = use(posts) return ( <ul> {allPosts.map((post) => ( <li",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 4,
+        "characterCount": 739,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-5",
+      "text": "title: string }[]> }) { const allPosts = use(posts) return ( <ul> {allPosts.map((post) => ( <li key={post.id}>{post.title}</li> ))} </ul> ) } In the example above, the <Posts> component is wrapped in a <Suspense> boundary",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 5,
+        "characterCount": 221,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-6",
+      "text": ". This means the fallback will be shown while the promise is being resolved. Learn more about streaming. Community libraries You can use a community library like SWR or React Query to fetch data in Client Components. These libraries have their own semantics for caching, streaming, and other features",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 6,
+        "characterCount": 300,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-7",
+      "text": ". These libraries have their own semantics for caching, streaming, and other features. For example, with SWR: app/blog/page.tsxTypeScriptJavaScriptTypeScript'use client' import useSWR from 'swr' const fetcher = (url) => fetch(url).then((r) => r.json()) export default function BlogPage() { const { data, error, isLoading } = useSWR( 'https://api.vercel.app/blog', fetcher ) if (isLoading) return <div>Loading...</div> if (error) return <div>Error: {error.message}</div> return ( <ul> {data.map((post: { id: string; title: string }) => ( <li key={post.id}>{post.title}</li> ))} </ul> ) } Deduplicate requests and cache data One way to deduplicate fetch requests is with request memoization",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 7,
+        "characterCount": 688,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-8",
+      "text": ". With this mechanism, fetch calls using GET or HEAD with the same URL and options in a single render pass are combined into one request. This happens automatically, and you can opt out by passing an Abort signal to fetch. Request memoization is scoped to the lifetime of a request. You can also deduplicate fetch requests by using Next.js’ Data Cache, for example by setting cache: 'force-cache' in your fetch options. Data Cache allows sharing data across the current render pass and incoming requests. If you are not using fetch, and instead using an ORM or database directly, you can wrap your data access with the React cache function",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 8,
+        "characterCount": 639,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-9",
+      "text": ". app/lib/data.tsTypeScriptJavaScriptTypeScriptimport { cache } from 'react' import { db, posts, eq } from '@/lib/db' export const getPost = cache(async (id: string) => { const post = await db.query.posts.findFirst({ where: eq(posts.id, parseInt(id)), }) }) Streaming Warning: The content below assumes the cacheComponents config option is enabled in your application. The flag was introduced in Next.js 15 canary. When you fetch data in Server Components, the data is fetched and rendered on the server for each request. If you have any slow data requests, the whole route will be blocked from rendering until all the data is fetched",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 9,
+        "characterCount": 634,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-10",
+      "text": ". To improve the initial load time and user experience, you can use streaming to break up the page's HTML into smaller chunks and progressively send those chunks from the server to the client. There are two ways you can leverage streaming in your application: Wrapping a page with a loading.js file Wrapping a component with <Suspense> With loading.js You can create a loading.js file in the same folder as your page to stream the entire page while the data is being fetched. For example, to stream app/blog/page.js, add the file inside the app/blog folder",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 10,
+        "characterCount": 556,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-11",
+      "text": ". For example, to stream app/blog/page.js, add the file inside the app/blog folder. app/blog/loading.tsxTypeScriptJavaScriptTypeScriptexport default function Loading() { // Define the Loading UI here return <div>Loading...</div> } On navigation, the user will immediately see the layout and a loading state while the page is being rendered. The new content will then be automatically swapped in once rendering is complete. Behind-the-scenes, loading.js will be nested inside layout.js, and will automatically wrap the page.js file and any children below in a <Suspense> boundary. This approach works well for route segments (layouts and pages), but for more granular streaming, you can use <Suspense>",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 11,
+        "characterCount": 700,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-12",
+      "text": ". With <Suspense> <Suspense> allows you to be more granular about what parts of the page to stream. For example, you can immediately show any page content that falls outside of the <Suspense> boundary, and stream in the list of blog posts inside the boundary",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 12,
+        "characterCount": 258,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-13",
+      "text": ". app/blog/page.tsxTypeScriptJavaScriptTypeScriptimport { Suspense } from 'react' import BlogList from '@/components/BlogList' import BlogListSkeleton from '@/components/BlogListSkeleton' export default function BlogPage() { return ( <div> {/* This content will be sent to the client immediately */} <header> <h1>Welcome to the Blog</h1> <p>Read the latest posts below.</p> </header> <main> {/* If there's any dynamic content inside this boundary, it will be streamed in */} <Suspense fallback={<BlogListSkeleton />}> <BlogList /> </Suspense> </main> </div> ) } Creating meaningful loading states An instant loading state is fallback UI that is shown immediately to the user after navigation",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 13,
+        "characterCount": 691,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-14",
+      "text": ". For the best user experience, we recommend designing loading states that are meaningful and help users understand the app is responding. For example, you can use skeletons and spinners, or a small but meaningful part of future screens such as a cover photo, title, etc. In development, you can preview and inspect the loading state of your components using the React Devtools. Examples Sequential data fetching Sequential data fetching happens when one request depends on data from another",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 14,
+        "characterCount": 491,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-15",
+      "text": ". For example, <Playlists> can only fetch data after <Artist> completes because it needs the artistID: app/artist/[username]/page.tsxTypeScriptJavaScriptTypeScriptexport default async function Page({ params, }: { params: Promise<{ username: string }> }) { const { username } = await params // Get artist information const artist = await getArtist(username) return ( <> <h1>{artist.name}</h1> {/* Show fallback UI while the Playlists component is loading */} <Suspense fallback={<div>Loading...</div>}> {/* Pass the artist ID to the Playlists component */} <Playlists artistID={artist.id} /> </Suspense> </> ) } async function Playlists({ artistID }: { artistID: string }) { // Use the artist ID to fetch playlists const playlists = await",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 15,
+        "characterCount": 737,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-16",
+      "text": "artistID }: { artistID: string }) { // Use the artist ID to fetch playlists const playlists = await getArtistPlaylists(artistID) return ( <ul> {playlists.map((playlist) => ( <li key={playlist.id}>{playlist.name}</li> ))} </ul> ) } In this example, <Suspense> allows the playlists to stream in after the artist data loads",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 16,
+        "characterCount": 320,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-17",
+      "text": ". However, the page still waits for the artist data before displaying anything. To prevent this, you can wrap the entire page component in a <Suspense> boundary (for example, using a loading.js file) to show a loading state immediately. Ensure your data source can resolve the first request quickly, as it blocks everything else. If you can't optimize the request further, consider caching the result if the data changes infrequently. Parallel data fetching Parallel data fetching happens when data requests in a route are eagerly initiated and start at the same time. By default, layouts and pages are rendered in parallel. So each segment starts fetching data as soon as possible",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 17,
+        "characterCount": 681,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-18",
+      "text": ". So each segment starts fetching data as soon as possible. However, within any component, multiple async/await requests can still be sequential if placed after the other. For example, getAlbums will be blocked until getArtist is resolved: app/artist/[username]/page.tsxTypeScriptJavaScriptTypeScriptimport { getArtist, getAlbums } from '@/app/lib/data' export default async function Page({ params }) { // These requests will be sequential const { username } = await params const artist = await getArtist(username) const albums = await getAlbums(username) return <div>{artist.name}</div> } Start multiple requests by calling fetch, then await them with Promise.all. Requests begin as soon as fetch is called",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 18,
+        "characterCount": 707,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-19",
+      "text": ". app/artist/[username]/page.tsxTypeScriptJavaScriptTypeScriptimport Albums from './albums' async function getArtist(username: string) { const res = await fetch(`https://api.example.com/artist/${username}`) return res.json() } async function getAlbums(username: string) { const res = await fetch(`https://api.example.com/artist/${username}/albums`) return res.json() } export default async function Page({ params, }: { params: Promise<{ username: string }> }) { const { username } = await params // Initiate requests const artistData = getArtist(username) const albumsData = getAlbums(username) const [artist, albums] = await Promise.all([artistData, albumsData]) return ( <> <h1>{artist.name}</h1> <Albums list={albums} /> </> ) } Good to know: If",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 19,
+        "characterCount": 748,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-20",
+      "text": "albumsData]) return ( <> <h1>{artist.name}</h1> <Albums list={albums} /> </> ) } Good to know: If one request fails when using Promise.all, the entire operation will fail",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 20,
+        "characterCount": 170,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-21",
+      "text": ". To handle this, you can use the Promise.allSettled method instead. Preloading data You can preload data by creating a utility function that you eagerly call above blocking requests. <Item> conditionally renders based on the checkIsAvailable() function. You can call preload() before checkIsAvailable() to eagerly initiate <Item/> data dependencies. By the time <Item/> is rendered, its data has already been fetched",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 21,
+        "characterCount": 417,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-22",
+      "text": ". By the time <Item/> is rendered, its data has already been fetched. app/item/[id]/page.tsxTypeScriptJavaScriptTypeScriptimport { getItem, checkIsAvailable } from '@/lib/data' export default async function Page({ params, }: { params: Promise<{ id: string }> }) { const { id } = await params // starting loading item data preload(id) // perform another asynchronous task const isAvailable = await checkIsAvailable() return isAvailable ? <Item id={id} /> : null } const preload = (id: string) => { // void evaluates the given expression and returns undefined // https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/void void getItem(id) } export async function Item({ id }: { id: string }) { const result = await getItem(id) // ..",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 22,
+        "characterCount": 746,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-23",
+      "text": ". } Additionally, you can use React's cache function and the server-only package to create a reusable utility function. This approach allows you to cache the data fetching function and ensure that it's only executed on the server. utils/get-item.tsTypeScriptJavaScriptTypeScriptimport { cache } from 'react' import 'server-only' import { getItem } from '@/lib/data' export const preload = (id: string) => { void getItem(id) } export const getItem = cache(async (id: string) => { // ..",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 23,
+        "characterCount": 484,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "data-fetching-chunk-24",
+      "text": ". }) API ReferenceLearn more about the features mentioned in this page by reading the API Reference.Data SecurityLearn the built-in data security features in Next.js and learn best practices for protecting your application's data.fetchAPI reference for the extended fetch function.loading.jsAPI reference for the loading.js file.loggingConfigure how data fetches are logged to the console when running Next.js in development mode.taintEnable tainting Objects and Values.Was this helpful?supported.Send",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/data-fetching",
+        "title": "Data Fetching",
+        "chunkIndex": 24,
+        "characterCount": 501,
+        "timestamp": "2026-02-07T01:10:21.585Z"
+      }
+    },
+    {
+      "id": "caching-chunk-0",
+      "text": "App RouterGuidesCachingCopy pageCaching in Next.jsLast updated October 22, 2025Next.js improves your application's performance and reduces costs by caching rendering work and data requests. This page provides an in-depth look at Next.js caching mechanisms, the APIs you can use to configure them, and how they interact with each other. Good to know: This page helps you understand how Next.js works under the hood but is not essential knowledge to be productive with Next.js. Most of Next.js' caching heuristics are determined by your API usage and have defaults for the best performance with zero or minimal configuration. If you instead want to jump to examples, start here",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 0,
+        "characterCount": 675,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-1",
+      "text": ". If you instead want to jump to examples, start here. Overview Here's a high-level overview of the different caching mechanisms and their purpose: MechanismWhatWherePurposeDurationRequest MemoizationReturn values of functionsServerRe-use data in a React Component treePer-request lifecycleData CacheDataServerStore data across user requests and deploymentsPersistent (can be revalidated)Full Route CacheHTML and RSC payloadServerReduce rendering cost and improve performancePersistent (can be revalidated)Router CacheRSC PayloadClientReduce server requests on navigationUser session or time-based By default, Next.js will cache as much as possible to improve performance and reduce cost",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 1,
+        "characterCount": 687,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-2",
+      "text": ". This means routes are statically rendered and data requests are cached unless you opt out. The diagram below shows the default caching behavior: when a route is statically rendered at build time and when a static route is first visited. Caching behavior changes depending on whether the route is statically or dynamically rendered, data is cached or uncached, and whether a request is part of an initial visit or a subsequent navigation. Depending on your use case, you can configure the caching behavior for individual routes and data requests. Fetch caching is not supported in proxy. Any fetches done inside of your proxy will be uncached",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 2,
+        "characterCount": 643,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-3",
+      "text": ". Fetch caching is not supported in proxy. Any fetches done inside of your proxy will be uncached. Rendering Strategies To understand how caching works in Next.js, it's helpful to understand the rendering strategies available. The rendering strategy determines when your route's HTML is generated, which directly impacts what can be cached. Static Rendering With Static Rendering, routes are rendered at build time or in the background after data revalidation. The result is cached and can be reused across requests. Static routes are fully cached in the Full Route Cache. Dynamic Rendering With Dynamic Rendering, routes are rendered at request time",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 3,
+        "characterCount": 650,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-4",
+      "text": ". Dynamic Rendering With Dynamic Rendering, routes are rendered at request time. This happens when your route uses request-specific information like cookies, headers, or search params. A route becomes dynamic when it uses any of these APIs: cookies headers connection draftMode searchParams prop unstable_noStore fetch with { cache: 'no-store' } Dynamic routes are not cached in the Full Route Cache, but can still use the Data Cache for data requests. Good to know: You can use Cache Components to mix static and dynamic rendering within the same route. Request Memoization Next.js extends the fetch API to automatically memoize requests that have the same URL and options",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 4,
+        "characterCount": 673,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-5",
+      "text": ". This means you can call a fetch function for the same data in multiple places in a React component tree while only executing it once. For example, if you need to use the same data across a route (e.g. in a Layout, Page, and multiple components), you do not have to fetch data at the top of the tree, and forward props between components. Instead, you can fetch data in the components that need it without worrying about the performance implications of making multiple requests across the network for the same data",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 5,
+        "characterCount": 515,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-6",
+      "text": ". app/example.tsxTypeScriptJavaScriptTypeScriptasync function getItem() { // The `fetch` function is automatically memoized and the result // is cached const res = await fetch('https://.../item/1') return res.json() } // This function is called twice, but only executed the first time const item = await getItem() // cache MISS // The second call could be anywhere in your route const item = await getItem() // cache HIT How Request Memoization Works While rendering a route, the first time a particular request is called, its result will not be in memory and it'll be a cache MISS. Therefore, the function will be executed, and the data will be fetched from the external source, and the result will be stored in memory",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 6,
+        "characterCount": 719,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-7",
+      "text": ". Subsequent function calls of the request in the same render pass will be a cache HIT, and the data will be returned from memory without executing the function. Once the route has been rendered and the rendering pass is complete, memory is \"reset\" and all request memoization entries are cleared. Good to know: Request memoization is a React feature, not a Next.js feature. It's included here to show how it interacts with the other caching mechanisms. Memoization only applies to the GET method in fetch requests. Memoization only applies to the React Component tree, this means: It applies to fetch requests in generateMetadata, generateStaticParams, Layouts, Pages, and other Server Components",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 7,
+        "characterCount": 697,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-8",
+      "text": ". It doesn't apply to fetch requests in Route Handlers as they are not a part of the React component tree. For cases where fetch is not suitable (e.g. some database clients, CMS clients, or GraphQL clients), you can use the React cache function to memoize functions. Duration The cache lasts the lifetime of a server request until the React component tree has finished rendering. Revalidating Since the memoization is not shared across server requests and only applies during rendering, there is no need to revalidate it. Opting out Memoization only applies to the GET method in fetch requests, other methods, such as POST and DELETE, are not memoized. This default behavior is a React optimization and we do not recommend opting out of it",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 8,
+        "characterCount": 739,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-9",
+      "text": ". This default behavior is a React optimization and we do not recommend opting out of it. To manage individual requests, you can use the signal property from AbortController. app/example.jsconst { signal } = new AbortController() fetch(url, { signal }) Data Cache Next.js has a built-in Data Cache that persists the result of data fetches across incoming server requests and deployments. This is possible because Next.js extends the native fetch API to allow each request on the server to set its own persistent caching semantics",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 9,
+        "characterCount": 529,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-10",
+      "text": ". Good to know: In the browser, the cache option of fetch indicates how a request will interact with the browser's HTTP cache, in Next.js, the cache option indicates how a server-side request will interact with the server's Data Cache. You can use the cache and next.revalidate options of fetch to configure the caching behavior. In development mode, fetch data is reused for Hot Module Replacement (HMR), and caching options are ignored for hard refreshes. How the Data Cache Works The first time a fetch request with the 'force-cache' option is called during rendering, Next.js checks the Data Cache for a cached response. If a cached response is found, it's returned immediately and memoized",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 10,
+        "characterCount": 694,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-11",
+      "text": ". If a cached response is found, it's returned immediately and memoized. If a cached response is not found, the request is made to the data source, the result is stored in the Data Cache, and memoized. For uncached data (e.g. no cache option defined or using { cache: 'no-store' }), the result is always fetched from the data source, and memoized. Whether the data is cached or uncached, the requests are always memoized to avoid making duplicate requests for the same data during a React render pass",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 11,
+        "characterCount": 500,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-12",
+      "text": ". Differences between the Data Cache and Request Memoization While both caching mechanisms help improve performance by re-using cached data, the Data Cache is persistent across incoming requests and deployments, whereas memoization only lasts the lifetime of a request. Duration The Data Cache is persistent across incoming requests and deployments unless you revalidate or opt-out. Revalidating Cached data can be revalidated in two ways, with: Time-based Revalidation: Revalidate data after a certain amount of time has passed and a new request is made. This is useful for data that changes infrequently and freshness is not as critical. On-demand Revalidation: Revalidate data based on an event (e.g. form submission)",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 12,
+        "characterCount": 720,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-13",
+      "text": ". On-demand Revalidation: Revalidate data based on an event (e.g. form submission). On-demand revalidation can use a tag-based or path-based approach to revalidate groups of data at once. This is useful when you want to ensure the latest data is shown as soon as possible (e.g. when content from your headless CMS is updated). Time-based Revalidation To revalidate data at a timed interval, you can use the next.revalidate option of fetch to set the cache lifetime of a resource (in seconds). // Revalidate at most every hour fetch('https://...', { next: { revalidate: 3600 } }) Alternatively, you can use Route Segment Config options to configure all fetch requests in a segment or for cases where you're not able to use fetch",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 13,
+        "characterCount": 727,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-14",
+      "text": ". How Time-based Revalidation Works The first time a fetch request with revalidate is called, the data will be fetched from the external data source and stored in the Data Cache. Any requests that are called within the specified timeframe (e.g. 60-seconds) will return the cached data. After the timeframe, the next request will still return the cached (now stale) data. Next.js will trigger a revalidation of the data in the background. Once the data is fetched successfully, Next.js will update the Data Cache with the fresh data. If the background revalidation fails, the previous data will be kept unaltered. This is similar to stale-while-revalidate behavior",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 14,
+        "characterCount": 663,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-15",
+      "text": ". This is similar to stale-while-revalidate behavior. On-demand Revalidation Data can be revalidated on-demand by path (revalidatePath) or by cache tag (revalidateTag). How On-Demand Revalidation Works The first time a fetch request is called, the data will be fetched from the external data source and stored in the Data Cache. When an on-demand revalidation is triggered, the appropriate cache entries will be purged from the cache. This is different from time-based revalidation, which keeps the stale data in the cache until the fresh data is fetched. The next time a request is made, it will be a cache MISS again, and the data will be fetched from the external data source and stored in the Data Cache",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 15,
+        "characterCount": 707,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-16",
+      "text": ". Opting out If you do not want to cache the response from fetch, you can do the following: let data = await fetch('https://api.vercel.app/blog', { cache: 'no-store' }) Full Route Cache Related terms: You may see the terms Automatic Static Optimization, Static Site Generation, or Static Rendering being used interchangeably to refer to the process of rendering and caching routes of your application at build time. Next.js automatically renders and caches routes at build time. This is an optimization that allows you to serve the cached route instead of rendering on the server for every request, resulting in faster page loads",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 16,
+        "characterCount": 629,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-17",
+      "text": ". To understand how the Full Route Cache works, it's helpful to look at how React handles rendering, and how Next.js caches the result: 1. React Rendering on the Server On the server, Next.js uses React's APIs to orchestrate rendering. The rendering work is split into chunks: by individual routes segments and Suspense boundaries. Each chunk is rendered in two steps: React renders Server Components into a special data format, optimized for streaming, called the React Server Component Payload. Next.js uses the React Server Component Payload and Client Component JavaScript instructions to render HTML on the server. This means we don't have to wait for everything to render before caching the work or sending a response",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 17,
+        "characterCount": 723,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-18",
+      "text": ". Instead, we can stream a response as work is completed. What is the React Server Component Payload? The React Server Component Payload is a compact binary representation of the rendered React Server Components tree. It's used by React on the client to update the browser's DOM. The React Server Component Payload contains: The rendered result of Server Components Placeholders for where Client Components should be rendered and references to their JavaScript files Any props passed from a Server Component to a Client Component To learn more, see the Server Components documentation. 2",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 18,
+        "characterCount": 587,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-19",
+      "text": ". 2. Next.js Caching on the Server (Full Route Cache) The default behavior of Next.js is to cache the rendered result (React Server Component Payload and HTML) of a route on the server. This applies to statically rendered routes at build time, or during revalidation. 3. React Hydration and Reconciliation on the Client At request time, on the client: The HTML is used to immediately show a fast non-interactive initial preview of the Client and Server Components. The React Server Components Payload is used to reconcile the Client and rendered Server Component trees, and update the DOM. The JavaScript instructions are used to hydrate Client Components and make the application interactive. 4",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 19,
+        "characterCount": 695,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-20",
+      "text": ". 4. Next.js Caching on the Client (Router Cache) The React Server Component Payload is stored in the client-side Router Cache - a separate in-memory cache, split by individual route segment. This Router Cache is used to improve the navigation experience by storing previously visited routes and prefetching future routes. 5. Subsequent Navigations On subsequent navigations or during prefetching, Next.js will check if the React Server Components Payload is stored in the Router Cache. If so, it will skip sending a new request to the server. If the route segments are not in the cache, Next.js will fetch the React Server Components Payload from the server, and populate the Router Cache on the client",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 20,
+        "characterCount": 703,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-21",
+      "text": ". Static and Dynamic Rendering Whether a route is cached or not at build time depends on whether it's statically or dynamically rendered. Static routes are cached by default, whereas dynamic routes are rendered at request time, and not cached. This diagram shows the difference between statically and dynamically rendered routes, with cached and uncached data: Learn more about static and dynamic rendering. Duration By default, the Full Route Cache is persistent. This means that the render output is cached across user requests",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 21,
+        "characterCount": 529,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-22",
+      "text": ". This means that the render output is cached across user requests. Invalidation There are two ways you can invalidate the Full Route Cache: Revalidating Data: Revalidating the Data Cache, will in turn invalidate the Router Cache by re-rendering components on the server and caching the new render output. Redeploying: Unlike the Data Cache, which persists across deployments, the Full Route Cache is cleared on new deployments. Opting out You can opt out of the Full Route Cache, or in other words, dynamically render components for every incoming request, by: Using a Dynamic API: This will opt the route out from the Full Route Cache and dynamically render it at request time. The Data Cache can still be used",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 22,
+        "characterCount": 712,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-23",
+      "text": ". The Data Cache can still be used. Using the dynamic = 'force-dynamic' or revalidate = 0 route segment config options: This will skip the Full Route Cache and the Data Cache. Meaning components will be rendered and data fetched on every incoming request to the server. The Router Cache will still apply as it's a client-side cache. Opting out of the Data Cache: If a route has a fetch request that is not cached, this will opt the route out of the Full Route Cache. The data for the specific fetch request will be fetched for every incoming request. Other fetch requests that explicitly enable caching will still be cached in the Data Cache. This allows for a hybrid of cached and uncached data",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 23,
+        "characterCount": 695,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-24",
+      "text": ". This allows for a hybrid of cached and uncached data. Client-side Router Cache Next.js has an in-memory client-side router cache that stores the RSC payload of route segments, split by layouts, loading states, and pages. When a user navigates between routes, Next.js caches the visited route segments and prefetches the routes the user is likely to navigate to. This results in instant back/forward navigation, no full-page reload between navigations, and preservation of browser state and React state in shared layouts. With the Router Cache: Layouts are cached and reused on navigation (partial rendering). Loading states are cached and reused on navigation for instant navigation",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 24,
+        "characterCount": 684,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-25",
+      "text": ". Loading states are cached and reused on navigation for instant navigation. Pages are not cached by default, but are reused during browser backward and forward navigation. You can enable caching for page segments by using the experimental staleTimes config option. Good to know: This cache specifically applies to Next.js and Server Components, and is different to the browser's bfcache, though it has a similar result. Duration The cache is stored in the browser's temporary memory. Two factors determine how long the router cache lasts: Session: The cache persists across navigation. However, it's cleared on page refresh. Automatic Invalidation Period: The cache of layouts and loading states is automatically invalidated after a specific time",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 25,
+        "characterCount": 747,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-26",
+      "text": ". The duration depends on how the resource was prefetched, and if the resource was statically generated: Default Prefetching (prefetch={null} or unspecified): not cached for dynamic pages, 5 minutes for static pages. Full Prefetching (prefetch={true} or router.prefetch): 5 minutes for both static & dynamic pages. While a page refresh will clear all cached segments, the automatic invalidation period only affects the individual segment from the time it was prefetched. Good to know: The experimental staleTimes config option can be used to adjust the automatic invalidation times mentioned above",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 26,
+        "characterCount": 597,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-27",
+      "text": ". Invalidation There are two ways you can invalidate the Router Cache: In a Server Action: Revalidating data on-demand by path with (revalidatePath) or by cache tag with (revalidateTag) Using cookies.set or cookies.delete invalidates the Router Cache to prevent routes that use cookies from becoming stale (e.g. authentication). Calling router.refresh will invalidate the Router Cache and make a new request to the server for the current route. Opting out As of Next.js 15, page segments are opted out by default. Good to know: You can also opt out of prefetching by setting the prefetch prop of the <Link> component to false",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 27,
+        "characterCount": 625,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-28",
+      "text": ". Cache Interactions When configuring the different caching mechanisms, it's important to understand how they interact with each other: Data Cache and Full Route Cache Revalidating or opting out of the Data Cache will invalidate the Full Route Cache, as the render output depends on data. Invalidating or opting out of the Full Route Cache does not affect the Data Cache. You can dynamically render a route that has both cached and uncached data. This is useful when most of your page uses cached data, but you have a few components that rely on data that needs to be fetched at request time. You can dynamically render without worrying about the performance impact of re-fetching all the data",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 28,
+        "characterCount": 693,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-29",
+      "text": ". Data Cache and Client-side Router cache To immediately invalidate the Data Cache and Router cache, you can use revalidatePath or revalidateTag in a Server Action. Revalidating the Data Cache in a Route Handler will not immediately invalidate the Router Cache as the Route Handler isn't tied to a specific route. This means Router Cache will continue to serve the previous payload until a hard refresh, or the automatic invalidation period has elapsed",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 29,
+        "characterCount": 452,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-30",
+      "text": ". APIs The following table provides an overview of how different Next.js APIs affect caching: APIRouter CacheFull Route CacheData CacheReact Cache<Link prefetch>Cacherouter.prefetchCacherouter.refreshRevalidatefetchCacheCache (GET and HEAD)fetch options.cacheCache or Opt outfetch options.next.revalidateRevalidateRevalidatefetch options.next.tagsCacheCacherevalidateTagRevalidate (Server Action)RevalidateRevalidaterevalidatePathRevalidate (Server Action)RevalidateRevalidateconst revalidateRevalidate or Opt outRevalidate or Opt outconst dynamicCache or Opt outCache or Opt outcookiesRevalidate (Server Action)Opt outheaders, searchParamsOpt outgenerateStaticParamsCacheReact.cacheCacheunstable_cacheCache <Link> By default, the <Link> component",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 30,
+        "characterCount": 747,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-31",
+      "text": "<Link> By default, the <Link> component automatically prefetches routes from the Full Route Cache and adds the React Server Component Payload to the Router Cache",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 31,
+        "characterCount": 161,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-32",
+      "text": ". To disable prefetching, you can set the prefetch prop to false. But this will not skip the cache permanently, the route segment will still be cached client-side when the user visits the route. Learn more about the <Link> component. router.prefetch The prefetch option of the useRouter hook can be used to manually prefetch a route. This adds the React Server Component Payload to the Router Cache. See the useRouter hook API reference. router.refresh The refresh option of the useRouter hook can be used to manually refresh a route. This completely clears the Router Cache, and makes a new request to the server for the current route. refresh does not affect the Data or Full Route Cache",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 32,
+        "characterCount": 689,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-33",
+      "text": ". refresh does not affect the Data or Full Route Cache. The rendered result will be reconciled on the client while preserving React state and browser state. See the useRouter hook API reference. fetch Data returned from fetch is not automatically cached in the Data Cache. By default, when no cache or next.revalidate options are provided: Dynamic rendering: Fetch runs on every request and always returns fresh data. Static rendering: Fetched data is stored in the Data Cache, and the rendered output in the Full Route Cache. Next.js serves this cached result until the path is revalidated. See the fetch API Reference for more options",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 33,
+        "characterCount": 636,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-34",
+      "text": ". See the fetch API Reference for more options. fetch options.cache You can opt individual fetch into caching by setting the cache option to force-cache: // Opt into caching fetch(`https://...`, { cache: 'force-cache' }) See the fetch API Reference for more options. fetch options.next.revalidate You can use the next.revalidate option of fetch to set the revalidation period (in seconds) of an individual fetch request. This will revalidate the Data Cache, which in turn will revalidate the Full Route Cache. Fresh data will be fetched, and components will be re-rendered on the server. // Revalidate at most after 1 hour fetch(`https://...`, { next: { revalidate: 3600 } }) See the fetch API reference for more options",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 34,
+        "characterCount": 720,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-35",
+      "text": ". fetch options.next.tags and revalidateTag Next.js has a cache tagging system for fine-grained data caching and revalidation. When using fetch or unstable_cache, you have the option to tag cache entries with one or more tags. Then, you can call revalidateTag to purge the cache entries associated with that tag. For example, you can set a tag when fetching data: // Cache data with a tag fetch(`https://...`, { next: { tags: ['a', 'b', 'c'] } }) Then, call revalidateTag with a tag to purge the cache entry: // Revalidate entries with a specific tag revalidateTag('a') There are two places you can use revalidateTag, depending on what you're trying to achieve: Route Handlers - to revalidate data in response of a third party event (e.g. webhook)",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 35,
+        "characterCount": 747,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-36",
+      "text": ". webhook). This will not invalidate the Router Cache immediately as the Router Handler isn't tied to a specific route. Server Actions - to revalidate data after a user action (e.g. form submission). This will invalidate the Router Cache for the associated route. revalidatePath revalidatePath allows you manually revalidate data and re-render the route segments below a specific path in a single operation. Calling the revalidatePath method revalidates the Data Cache, which in turn invalidates the Full Route Cache. revalidatePath('/') There are two places you can use revalidatePath, depending on what you're trying to achieve: Route Handlers - to revalidate data in response to a third party event (e.g. webhook)",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 36,
+        "characterCount": 716,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-37",
+      "text": ". webhook). Server Actions - to revalidate data after a user interaction (e.g. form submission, clicking a button). See the revalidatePath API reference for more information. revalidatePath vs. router.refresh: Calling router.refresh will clear the Router cache, and re-render route segments on the server without invalidating the Data Cache or the Full Route Cache. The difference is that revalidatePath purges the Data Cache and Full Route Cache, whereas router.refresh() does not change the Data Cache and Full Route Cache, as it is a client-side API. Dynamic APIs Dynamic APIs like cookies and headers, and the searchParams prop in Pages depend on runtime incoming request information",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 37,
+        "characterCount": 687,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-38",
+      "text": ". Using them will opt a route out of the Full Route Cache, in other words, the route will be dynamically rendered. cookies Using cookies.set or cookies.delete in a Server Action invalidates the Router Cache to prevent routes that use cookies from becoming stale (e.g. to reflect authentication changes). See the cookies API reference. Segment Config Options The Route Segment Config options can be used to override the route segment defaults or when you're not able to use the fetch API (e.g. database client or 3rd party libraries). The following Route Segment Config options will opt out of the Full Route Cache: const dynamic = 'force-dynamic' This config option will opt all fetches out of the Data Cache (i.e",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 38,
+        "characterCount": 713,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-39",
+      "text": ". no-store): const fetchCache = 'default-no-store' See the fetchCache to see more advanced options. See the Route Segment Config documentation for more options. generateStaticParams For dynamic segments (e.g. app/blog/[slug]/page.js), paths provided by generateStaticParams are cached in the Full Route Cache at build time. At request time, Next.js will also cache paths that weren't known at build time the first time they're visited",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 39,
+        "characterCount": 434,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-40",
+      "text": ". To statically render all paths at build time, supply the full list of paths to generateStaticParams: app/blog/[slug]/page.jsexport async function generateStaticParams() { const posts = await fetch('https://.../posts').then((res) => res.json()) return posts.map((post) => ({ slug: post.slug, })) } To statically render a subset of paths at build time, and the rest the first time they're visited at runtime, return a partial list of paths: app/blog/[slug]/page.jsexport async function generateStaticParams() { const posts = await fetch('https://.../posts').then((res) => res.json()) // Render the first 10 posts at build time return posts.slice(0, 10).map((post) => ({ slug: post.slug, })) } To statically render all paths the first time they're",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 40,
+        "characterCount": 746,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-41",
+      "text": "10).map((post) => ({ slug: post.slug, })) } To statically render all paths the first time they're visited, return an empty array (no paths will be rendered at build time) or utilize export const dynamic = 'force-static': app/blog/[slug]/page.jsexport async function generateStaticParams() { return [] } Good to know: You must return an array from generateStaticParams, even if it's empty",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 41,
+        "characterCount": 387,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-42",
+      "text": ". Otherwise, the route will be dynamically rendered. app/changelog/[slug]/page.jsexport const dynamic = 'force-static' To disable caching at request time, add the export const dynamicParams = false option in a route segment. When this config option is used, only paths provided by generateStaticParams will be served, and other routes will 404 or match (in the case of catch-all routes). React cache function The React cache function allows you to memoize the return value of a function, allowing you to call the same function multiple times while only executing it once. fetch requests using the GET or HEAD methods are automatically memoized, so you do not need to wrap it in React cache",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 42,
+        "characterCount": 689,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "caching-chunk-43",
+      "text": ". However, for other fetch methods, or when using data fetching libraries (such as some database, CMS, or GraphQL clients) that don't inherently memoize requests, you can use cache to manually memoize data requests. utils/get-item.tsTypeScriptJavaScriptTypeScriptimport { cache } from 'react' import db from '@/lib/db' export const getItem = cache(async (id: string) => { const item = await db.item.findUnique({ id }) return item }) Was this helpful?supported.Send",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/caching",
+        "title": "Caching",
+        "chunkIndex": 43,
+        "characterCount": 464,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-0",
+      "text": "API ReferenceFile-system conventionsroute.jsCopy pageroute.jsLast updated December 12, 2025Route Handlers allow you to create custom request handlers for a given route using the Web Request and Response APIs. route.tsTypeScriptJavaScriptTypeScriptexport async function GET() { return Response.json({ message: 'Hello World' }) } Reference HTTP Methods A route file allows you to create custom request handlers for a given route. The following HTTP methods are supported: GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 0,
+        "characterCount": 518,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-1",
+      "text": ". The following HTTP methods are supported: GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS. route.tsTypeScriptJavaScriptTypeScriptexport async function GET(request: Request) {} export async function HEAD(request: Request) {} export async function POST(request: Request) {} export async function PUT(request: Request) {} export async function DELETE(request: Request) {} export async function PATCH(request: Request) {} // If `OPTIONS` is not defined, Next.js will automatically implement `OPTIONS` and set the appropriate Response `Allow` header depending on the other methods defined in the Route Handler",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 1,
+        "characterCount": 607,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-2",
+      "text": ". export async function OPTIONS(request: Request) {} Parameters request (optional) The request object is a NextRequest object, which is an extension of the Web Request API. NextRequest gives you further control over the incoming request, including easily accessing cookies and an extended, parsed, URL object nextUrl. route.tsTypeScriptJavaScriptTypeScriptimport type { NextRequest } from 'next/server' export async function GET(request: NextRequest) { const url = request.nextUrl } context (optional) params: a promise that resolves to an object containing the dynamic route parameters for the current route",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 2,
+        "characterCount": 608,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-3",
+      "text": ". app/dashboard/[team]/route.tsTypeScriptJavaScriptTypeScriptexport async function GET( request: Request, { params }: { params: Promise<{ team: string }> } ) { const { team } = await params } ExampleURLparamsapp/dashboard/[team]/route.js/dashboard/1Promise<{ team: '1' }>app/shop/[tag]/[item]/route.js/shop/1/2Promise<{ tag: '1', item: '2' }>app/blog/[...slug]/route.js/blog/1/2Promise<{ slug: ['1', '2'] }> Route Context Helper You can type the Route Handler context using RouteContext to get strongly typed params from a route literal. RouteContext is a globally available helper",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 3,
+        "characterCount": 581,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-4",
+      "text": ". RouteContext is a globally available helper. app/users/[id]/route.tsimport type { NextRequest } from 'next/server' export async function GET(_req: NextRequest, ctx: RouteContext<'/users/[id]'>) { const { id } = await ctx.params return Response.json({ id }) } Good to know Types are generated during next dev, next build or next typegen. After type generation, the RouteContext helper is globally available. It doesn't need to be imported. Examples Cookies You can read or set cookies with cookies from next/headers",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 4,
+        "characterCount": 516,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-5",
+      "text": ". Examples Cookies You can read or set cookies with cookies from next/headers. route.tsTypeScriptJavaScriptTypeScriptimport { cookies } from 'next/headers' export async function GET(request: NextRequest) { const cookieStore = await cookies() const a = cookieStore.get('a') const b = cookieStore.set('b', '1') const c = cookieStore.delete('c') } Alternatively, you can return a new Response using the Set-Cookie header",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 5,
+        "characterCount": 417,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-6",
+      "text": ". app/api/route.tsTypeScriptJavaScriptTypeScriptimport { cookies } from 'next/headers' export async function GET(request: Request) { const cookieStore = await cookies() const token = cookieStore.get('token') return new Response('Hello, Next.js!', { status: 200, headers: { 'Set-Cookie': `token=${token.value}` }, }) } You can also use the underlying Web APIs to read cookies from the request (NextRequest): app/api/route.tsTypeScriptJavaScriptTypeScriptimport { type NextRequest } from 'next/server' export async function GET(request: NextRequest) { const token = request.cookies.get('token') } Headers You can read headers with headers from next/headers",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 6,
+        "characterCount": 654,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-7",
+      "text": ". route.tsTypeScriptJavaScriptTypeScriptimport { headers } from 'next/headers' import type { NextRequest } from 'next/server' export async function GET(request: NextRequest) { const headersList = await headers() const referer = headersList.get('referer') } This headers instance is read-only. To set headers, you need to return a new Response with new headers",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 7,
+        "characterCount": 359,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-8",
+      "text": ". app/api/route.tsTypeScriptJavaScriptTypeScriptimport { headers } from 'next/headers' export async function GET(request: Request) { const headersList = await headers() const referer = headersList.get('referer') return new Response('Hello, Next.js!', { status: 200, headers: { referer: referer }, }) } You can also use the underlying Web APIs to read headers from the request (NextRequest): app/api/route.tsTypeScriptJavaScriptTypeScriptimport { type NextRequest } from 'next/server' export async function GET(request: NextRequest) { const requestHeaders = new Headers(request.headers) } Revalidating Cached Data You can revalidate cached data using the revalidate route segment config option",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 8,
+        "characterCount": 692,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-9",
+      "text": ". app/posts/route.tsTypeScriptJavaScriptTypeScriptexport const revalidate = 60 export async function GET() { const data = await fetch('https://api.vercel.app/blog') const posts = await data.json() return Response.json(posts) } Redirects app/api/route.tsTypeScriptJavaScriptTypeScriptimport { redirect } from 'next/navigation' export async function GET(request: Request) { redirect('https://nextjs.org/') } Dynamic Route Segments Route Handlers can use Dynamic Segments to create request handlers from dynamic data",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 9,
+        "characterCount": 513,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-10",
+      "text": ". app/items/[slug]/route.tsTypeScriptJavaScriptTypeScriptexport async function GET( request: Request, { params }: { params: Promise<{ slug: string }> } ) { const { slug } = await params // 'a', 'b', or 'c' } RouteExample URLparamsapp/items/[slug]/route.js/items/aPromise<{ slug: 'a' }>app/items/[slug]/route.js/items/bPromise<{ slug: 'b' }>app/items/[slug]/route.js/items/cPromise<{ slug: 'c' }> Static Generation with generateStaticParams You can use generateStaticParams with dynamic Route Handlers to statically generate responses at build time for specified params, while handling other params dynamically at request time",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 10,
+        "characterCount": 625,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-11",
+      "text": ". When using Cache Components, you can combine generateStaticParams with use cache to enable data caching for both prerendered and runtime params. See the generateStaticParams with Route Handlers documentation for examples and details. URL Query Parameters The request object passed to the Route Handler is a NextRequest instance, which includes some additional convenience methods, such as those for more easily handling query parameters",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 11,
+        "characterCount": 438,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-12",
+      "text": ". app/api/search/route.tsTypeScriptJavaScriptTypeScriptimport { type NextRequest } from 'next/server' export function GET(request: NextRequest) { const searchParams = request.nextUrl.searchParams const query = searchParams.get('query') // query is \"hello\" for /api/search?query=hello } Streaming Streaming is commonly used in combination with Large Language Models (LLMs), such as OpenAI, for AI-generated content. Learn more about the AI SDK",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 12,
+        "characterCount": 442,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-13",
+      "text": ". Learn more about the AI SDK. app/api/chat/route.tsTypeScriptJavaScriptTypeScriptimport { openai } from '@ai-sdk/openai' import { StreamingTextResponse, streamText } from 'ai' export async function POST(req: Request) { const { messages } = await req.json() const result = await streamText({ model: openai('gpt-4-turbo'), messages, }) return new StreamingTextResponse(result.toAIStream()) } These abstractions use the Web APIs to create a stream. You can also use the underlying Web APIs directly",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 13,
+        "characterCount": 496,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-14",
+      "text": ". app/api/route.tsTypeScriptJavaScriptTypeScript// https://developer.mozilla.org/docs/Web/API/ReadableStream#convert_async_iterator_to_stream function iteratorToStream(iterator: any) { return new ReadableStream({ async pull(controller) { const { value, done } = await iterator.next() if (done) { controller.close() } else { controller.enqueue(value) } }, }) } function sleep(time: number) { return new Promise((resolve) => { setTimeout(resolve, time) }) } const encoder = new TextEncoder() async function* makeIterator() { yield encoder.encode('<p>One</p>') await sleep(200) yield encoder.encode('<p>Two</p>') await sleep(200) yield encoder.encode('<p>Three</p>') } export async function GET() { const iterator = makeIterator() const stream =",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 14,
+        "characterCount": 742,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-15",
+      "text": "} export async function GET() { const iterator = makeIterator() const stream = iteratorToStream(iterator) return new Response(stream) } Request Body You can read the Request body using the standard Web API methods: app/items/route.tsTypeScriptJavaScriptTypeScriptexport async function POST(request: Request) { const res = await request.json() return Response.json({ res }) } Request Body FormData You can read the FormData using the request.formData() function: app/items/route.tsTypeScriptJavaScriptTypeScriptexport async function POST(request: Request) { const formData = await request.formData() const name = formData.get('name') const email = formData.get('email') return Response.json({ name, email }) } Since formData data are all strings, you",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 15,
+        "characterCount": 749,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-16",
+      "text": "return Response.json({ name, email }) } Since formData data are all strings, you may want to use zod-form-data to validate the request and retrieve data in the format you prefer (e.g",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 16,
+        "characterCount": 182,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-17",
+      "text": ". number). CORS You can set CORS headers for a specific Route Handler using the standard Web API methods: app/api/route.tsTypeScriptJavaScriptTypeScriptexport async function GET(request: Request) { return new Response('Hello, Next.js!', { status: 200, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', }, }) } Good to know: To add CORS headers to multiple Route Handlers, you can use Proxy or the next.config.js file",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 17,
+        "characterCount": 543,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-18",
+      "text": ". Webhooks You can use a Route Handler to receive webhooks from third-party services: app/api/route.tsTypeScriptJavaScriptTypeScriptexport async function POST(request: Request) { try { const text = await request.text() // Process the webhook payload } catch (error) { return new Response(`Webhook error: ${error.message}`, { status: 400, }) } return new Response('Success!', { status: 200, }) } Notably, unlike API Routes with the Pages Router, you do not need to use bodyParser to use any additional configuration. Non-UI Responses You can use Route Handlers to return non-UI content. Note that sitemap.xml, robots.txt, app icons, and open graph images all have built-in support",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 18,
+        "characterCount": 679,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-19",
+      "text": ". Note that sitemap.xml, robots.txt, app icons, and open graph images all have built-in support. app/rss.xml/route.tsTypeScriptJavaScriptTypeScriptexport async function GET() { return new Response( `<?xml version=\"1.0\" encoding=\"UTF-8\" ?> <rss version=\"2.0\"> <channel> <title>Next.js Documentation</title> <link>https://nextjs.org/docs</link> <description>The React Framework for the Web</description> </channel> </rss>`, { headers: { 'Content-Type': 'text/xml', }, } ) } Segment Config Options Route Handlers use the same route segment configuration as pages and layouts",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 19,
+        "characterCount": 571,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "route-handlers-chunk-20",
+      "text": ". app/items/route.tsTypeScriptJavaScriptTypeScriptexport const dynamic = 'auto' export const dynamicParams = true export const revalidate = false export const fetchCache = 'auto' export const runtime = 'nodejs' export const preferredRegion = 'auto' See the API reference for more details. Version History VersionChangesv15.0.0-RCcontext.params is now a promise. A codemod is availablev15.0.0-RCThe default caching for GET handlers was changed from static to dynamicv13.2.0Route Handlers are introduced.Was this helpful?supported.Send",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "title": "Route Handlers",
+        "chunkIndex": 20,
+        "characterCount": 533,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-0",
+      "text": "App RouterGetting StartedMetadata and OG imagesCopy pageMetadata and OG imagesLast updated November 17, 2025The Metadata APIs can be used to define your application metadata for improved SEO and web shareability and include: The static metadata object The dynamic generateMetadata function Special file conventions that can be used to add static or dynamically generated favicons and OG images. With all the options above, Next.js will automatically generate the relevant <head> tags for your page, which can be inspected in the browser's developer tools. The metadata object and generateMetadata function exports are only supported in Server Components",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 0,
+        "characterCount": 653,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-1",
+      "text": ". The metadata object and generateMetadata function exports are only supported in Server Components. Default fields There are two default meta tags that are always added even if a route doesn't define metadata: The meta charset tag sets the character encoding for the website. The meta viewport tag sets the viewport width and scale for the website to adjust for different devices. <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> The other metadata fields can be defined with the Metadata object (for static metadata) or the generateMetadata function (for generated metadata). Static metadata To define static metadata, export a Metadata object from a static layout.js or page.js file",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 1,
+        "characterCount": 732,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-2",
+      "text": ". For example, to add a title and description to the blog route: app/blog/layout.tsxTypeScriptJavaScriptTypeScriptimport type { Metadata } from 'next' export const metadata: Metadata = { title: 'My Blog', description: '...', } export default function Layout() {} You can view a full list of available options, in the generateMetadata documentation. Generated metadata You can use generateMetadata function to fetch metadata that depends on data",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 2,
+        "characterCount": 444,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-3",
+      "text": ". For example, to fetch the title and description for a specific blog post: app/blog/[slug]/page.tsxTypeScriptJavaScriptTypeScriptimport type { Metadata, ResolvingMetadata } from 'next' type Props = { params: Promise<{ slug: string }> searchParams: Promise<{ [key: string]: string | string[] | undefined }> } export async function generateMetadata( { params, searchParams }: Props, parent: ResolvingMetadata ): Promise<Metadata> { const slug = (await params).slug // fetch post information const post = await fetch(`https://api.vercel.app/blog/${slug}`).then((res) => res.json() ) return { title: post.title, description: post.description, } } export default function Page({ params, searchParams }: Props) {} Streaming metadata For dynamically",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 3,
+        "characterCount": 743,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-4",
+      "text": "export default function Page({ params, searchParams }: Props) {} Streaming metadata For dynamically rendered pages, Next.js streams metadata separately, injecting it into the HTML once generateMetadata resolves, without blocking UI rendering",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 4,
+        "characterCount": 241,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-5",
+      "text": ". Streaming metadata improves perceived performance by allowing visual content to stream first. Streaming metadata is disabled for bots and crawlers that expect metadata to be in the <head> tag (e.g. Twitterbot, Slackbot, Bingbot). These are detected by using the User Agent header from the incoming request. You can customize or disable streaming metadata completely, with the htmlLimitedBots option in your Next.js config file. Statically rendered pages don’t use streaming since metadata is resolved at build time. Learn more about streaming metadata. Memoizing data requests There may be cases where you need to fetch the same data for metadata and the page itself",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 5,
+        "characterCount": 668,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-6",
+      "text": ". To avoid duplicate requests, you can use React's cache function to memoize the return value and only fetch the data once",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 6,
+        "characterCount": 122,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-7",
+      "text": ". For example, to fetch the blog post information for both the metadata and the page: app/lib/data.tsTypeScriptJavaScriptTypeScriptimport { cache } from 'react' import { db } from '@/app/lib/db' // getPost will be used twice, but execute only once export const getPost = cache(async (slug: string) => { const res = await db.query.posts.findFirst({ where: eq(posts.slug, slug) }) return res }) app/blog/[slug]/page.tsxTypeScriptJavaScriptTypeScriptimport { getPost } from '@/app/lib/data' export async function generateMetadata({ params, }: { params: { slug: string } }) { const post = await getPost(params.slug) return { title: post.title, description: post.description, } } export default async function Page({ params }: { params: { slug: string }",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 7,
+        "characterCount": 748,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-8",
+      "text": "post.description, } } export default async function Page({ params }: { params: { slug: string } }) { const post = await getPost(params.slug) return <div>{post.title}</div> } File-based metadata The following special files are available for metadata: favicon.ico, apple-icon.jpg, and icon.jpg opengraph-image.jpg and twitter-image.jpg robots.txt sitemap.xml You can use these for static metadata, or you can programmatically generate these files with code",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 8,
+        "characterCount": 454,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-9",
+      "text": ". Favicons Favicons are small icons that represent your site in bookmarks and search results. To add a favicon to your application, create a favicon.ico and add to the root of the app folder. You can also programmatically generate favicons using code. See the favicon docs for more information. Static Open Graph images Open Graph (OG) images are images that represent your site in social media. To add a static OG image to your application, create a opengraph-image.jpg file in the root of the app folder. You can also add OG images for specific routes by creating a opengraph-image.jpg deeper down the folder structure. For example, to create an OG image specific to the /blog route, add a opengraph-image.jpg file inside the blog folder",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 9,
+        "characterCount": 739,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-10",
+      "text": ". The more specific image will take precedence over any OG images above it in the folder structure. Other image formats such as jpeg, png, and gif are also supported. See the Open Graph Image docs for more information. Generated Open Graph images The ImageResponse constructor allows you to generate dynamic images using JSX and CSS. This is useful for OG images that depend on data",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 10,
+        "characterCount": 382,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-11",
+      "text": ". For example, to generate a unique OG image for each blog post, add a opengraph-image.tsx file inside the blog folder, and import the ImageResponse constructor from next/og: app/blog/[slug]/opengraph-image.tsxTypeScriptJavaScriptTypeScriptimport { ImageResponse } from 'next/og' import { getPost } from '@/app/lib/data' // Image metadata export const size = { width: 1200, height: 630, } export const contentType = 'image/png' // Image generation export default async function Image({ params }: { params: { slug: string } }) { const post = await getPost(params.slug) return new ImageResponse( ( // ImageResponse JSX element <div style={{ fontSize: 128, background: 'white', width: '100%', height: '100%', display: 'flex', alignItems: 'center',",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 11,
+        "characterCount": 744,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-12",
+      "text": "128, background: 'white', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', }} > {post.title} </div> ) ) } ImageResponse supports common CSS properties including flexbox and absolute positioning, custom fonts, text wrapping, centering, and nested images",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 12,
+        "characterCount": 299,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-13",
+      "text": ". See the full list of supported CSS properties. Good to know: Examples are available in the Vercel OG Playground. ImageResponse uses @vercel/og, satori, and resvg to convert HTML and CSS into PNG. Only flexbox and a subset of CSS properties are supported. Advanced layouts (e.g. display: grid) will not work",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 13,
+        "characterCount": 308,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-14",
+      "text": ". API ReferenceLearn more about the Metadata APIs mentioned in this page.generateMetadataLearn how to add Metadata to your Next.js application for improved search engine optimization (SEO) and web shareability.generateViewportAPI Reference for the generateViewport function.ImageResponseAPI Reference for the ImageResponse constructor.Metadata FilesAPI documentation for the metadata file conventions.favicon, icon, and apple-iconAPI Reference for the Favicon, Icon and Apple Icon file conventions.opengraph-image and twitter-imageAPI Reference for the Open Graph Image and Twitter Image file conventions.robots.txtAPI Reference for robots.txt file.sitemap.xmlAPI Reference for the sitemap.xml file.htmlLimitedBotsSpecify a list of user agents that",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 14,
+        "characterCount": 748,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    },
+    {
+      "id": "metadata-chunk-15",
+      "text": "Reference for the sitemap.xml file.htmlLimitedBotsSpecify a list of user agents that should receive blocking metadata.Was this helpful?supported.Send",
+      "metadata": {
+        "sourceUrl": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata",
+        "title": "Metadata",
+        "chunkIndex": 15,
+        "characterCount": 149,
+        "timestamp": "2026-02-07T01:10:21.586Z"
+      }
+    }
+  ],
+  "errors": []
+}

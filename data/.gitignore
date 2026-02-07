@@ -1,0 +1,5 @@
+# Ignore generated chunks if they get too large
+# chunks.json
+
+# Keep directory
+!.gitignore
