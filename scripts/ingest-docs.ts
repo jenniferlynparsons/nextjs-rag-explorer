@@ -4,7 +4,8 @@ import path from 'path';
 import { DocumentSource } from '../lib/ingestion/types';
 import { fetchAllDocuments } from '../lib/ingestion/fetcher';
 import { chunkAllDocuments } from '../lib/ingestion/chunker';
-import { saveChunksToJson } from '../lib/ingestion/storage';
+import { saveChunksToJson, saveEmbeddingsToJson } from '../lib/ingestion/storage';
+import { generateEmbeddingsForChunks } from '../lib/ingestion/embedder';
 
 const DOCUMENT_SOURCES: DocumentSource[] = [
   {
@@ -56,16 +57,24 @@ async function main() {
     const chunks = await chunkAllDocuments(documents);
     console.log(`Created ${chunks.length} total chunks\n`);
 
-    // Step 3: Save to JSON
+    // Step 3: Save chunks to JSON
     console.log('Step 3: Saving chunks...');
-    const outputPath = path.join(process.cwd(), 'data', 'chunks.json');
-    await saveChunksToJson(chunks, outputPath);
+    const chunksOutputPath = path.join(process.cwd(), 'data', 'chunks.json');
+    await saveChunksToJson(chunks, chunksOutputPath);
 
-    console.log('\nIngestion complete!');
-    console.log('\nNext steps:');
-    console.log('1. Inspect chunks: open data/chunks.json');
-    console.log('2. Verify chunk quality and boundaries');
-    console.log('3. Proceed to Phase 2: Embedding generation');
+    // Step 4: Generate embeddings
+    console.log('Step 4: Generating embeddings...');
+    const embeddings = await generateEmbeddingsForChunks(chunks);
+
+    // Step 5: Save embeddings to JSON
+    console.log('\nStep 5: Saving embeddings...');
+    const embeddingsOutputPath = path.join(process.cwd(), 'data', 'embeddings.json');
+    await saveEmbeddingsToJson(embeddings, embeddingsOutputPath);
+
+    console.log('\n✓ Ingestion complete!');
+    console.log('\nGenerated files:');
+    console.log(`- ${chunksOutputPath}`);
+    console.log(`- ${embeddingsOutputPath}`);
 
   } catch (error) {
     console.error('\nIngestion failed:', error);

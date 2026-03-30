@@ -15,6 +15,21 @@ export interface DocumentSource {
   title: string;
 }
 
+export interface Embedding {
+  text: string;
+  embedding: number[];
+  metadata: {
+    source: string;
+    url: string;
+  };
+}
+
+export interface EmbeddingResult {
+  totalEmbeddings: number;
+  embeddings: Embedding[];
+  errors: string[];
+}
+
 export interface IngestionResult {
   totalDocuments: number;
   totalChunks: number;
